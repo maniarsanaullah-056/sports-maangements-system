@@ -1,0 +1,5 @@
+import {Header} from "../components/common";
+import {FindVenue} from "../components/find-venue";
+export default function Home() {
+  return <><Header/><main><section className="hero"><div className="wrap grid items-center gap-10 py-14 md:grid-cols-[1.1fr_.9fr] md:py-24"><div><div className="kicker">Book your next game</div><h1>Find a court.<br/>Make it game time.</h1><p className="mt-5 max-w-[39ch] text-lg">Indoor courts, outdoor grounds, and hourly sports bookings. Use your venue's booking link to see the slots it has open.</p><FindVenue/></div><div className="court" aria-hidden="true"><div className="court-grid"/></div></div></section><section className="wrap grid gap-4 py-9 sm:grid-cols-3"><article className="card"><h3>Choose a space</h3><p className="mt-2">See the venue, sports, player limits and rates.</p></article><article className="card"><h3>Request a slot</h3><p className="mt-2">Select an available hour and book as a guest.</p></article><article className="card"><h3>Track your booking</h3><p className="mt-2">Check its status using your reference and phone.</p></article></section></main></>;
+}
