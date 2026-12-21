@@ -1,5 +1,11 @@
 @import "tailwindcss";
 :root { color-scheme:dark; --bg:#101716; --panel:#172321; --soft:#22322d; --line:#34453e; --text:#f0f7ed; --muted:#aebeb4; --accent:#b8f07a; --ink:#172818 }
+:root[data-theme="light"] { color-scheme:light; --bg:#f4f8f4; --panel:#fff; --soft:#e5eee7; --line:#bbcfc1; --text:#152c20; --muted:#3e5849; --accent:#286a35; --ink:#fff }
+[data-theme="light"] .bar { background:#edf5ee }
+[data-theme="light"] .hero { background:radial-gradient(ellipse at 80% 45%,#c1debe 0,transparent 54%),linear-gradient(150deg,#e4f1e2,#f4f8f4 68%) }
+[data-theme="light"] input,[data-theme="light"] select,[data-theme="light"] textarea { background:#fff }
+[data-theme="light"] .success { background:#e8f5e2 }
+[data-theme="light"] .error { color:#8a230e; background:#ffede8; border-color:#c87566 }
 * { box-sizing:border-box }
 body { margin:0; background:var(--bg); color:var(--text); font-family:system-ui,Segoe UI,sans-serif }
 a { color:inherit; text-decoration:none }
