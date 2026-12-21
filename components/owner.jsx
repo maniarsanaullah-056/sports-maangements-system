@@ -4,6 +4,7 @@ import { useEffect,useRef,useState } from "react";
 import {api,dateTime,money,requestKey,urlPart} from "../lib/api";
 import {Notice,Status} from "./common";
 import {Operations} from "./operations";
+import {Collections} from "./collections";
 
 const V="/workspace/venues", B="/workspace/bookings";
 const itemId=x=>x.id||x._id;
@@ -35,7 +36,7 @@ export function Owner(){
   return <><div className="kicker">Owner workspace</div><h1>{data.workspace?.name||"Your workspace"}</h1>
     {data.workspace?.slug&&<a className="btn-alt mt-4" href={"/book/"+urlPart(data.workspace.slug)}>Open public booking page</a>}
     {initial?<p className="mt-5" role="status">Loading workspace…</p>:<>
-      <div className="my-5 flex flex-wrap gap-2"><button className={tab==="venues"?"btn":"btn-alt"} onClick={()=>setTab("venues")}>Venues & spaces</button><button className={tab==="bookings"?"btn":"btn-alt"} onClick={()=>setTab("bookings")}>Bookings & payments</button>{[["calendar","Calendar & closures"],["walkin","New staff booking"],["customers","Customers"]].map(([k,label])=><button key={k} className={tab===k?"btn":"btn-alt"} onClick={()=>setTab(k)}>{label}</button>)}</div><Notice error={error}/>
+      <div className="my-5 flex flex-wrap gap-2"><button className={tab==="venues"?"btn":"btn-alt"} onClick={()=>setTab("venues")}>Venues & spaces</button><button className={tab==="bookings"?"btn":"btn-alt"} onClick={()=>setTab("bookings")}>Bookings & payments</button>{[["calendar","Calendar & closures"],["walkin","New staff booking"],["customers","Customers"],["collections","Collections"]].map(([k,label])=><button key={k} className={tab===k?"btn":"btn-alt"} onClick={()=>setTab(k)}>{label}</button>)}</div><Notice error={error}/>
       {tab==="venues"?<section className="mt-5 grid gap-4">
         <div className="flex flex-wrap items-center justify-between gap-3"><h2>Venues</h2><button className="btn" onClick={()=>{setAdding(!adding);setEditing(null);}}>New venue</button></div>
         {(adding||editing)&&<VenueEditor key={editing?itemId(editing):"new"} item={editing} done={venueSaved} close={()=>{setAdding(false);setEditing(null);}}/>}
@@ -44,7 +45,7 @@ export function Owner(){
           <button className="btn-alt" onClick={()=>{setAdding(false);setEditing(v);}}>Edit</button><button className="btn-alt" onClick={()=>setSpaceVenue(v)}>Manage spaces</button><button className="btn-alt" disabled={busy} onClick={()=>archive(v)}>Archive</button>
         </div>}</article>)}</div>
         {spaceVenue&&<Spaces key={itemId(spaceVenue)} venue={spaceVenue} close={()=>setSpaceVenue(null)}/>}
-      </section>:tab!=="bookings"?<Operations key={tab} mode={tab} venues={data.venues} workspace={data.workspace} onBooked={async()=>{const r=await api(B);setData(d=>({...d,bookings:r.bookings||[]}));}}/>:<section className="mt-5"><div className="flex flex-wrap items-center justify-between gap-3"><h2>Bookings</h2><button className="btn-alt" disabled={busy} onClick={async()=>{setBusy(true);setError("");try{const x=await api(B);setData(d=>({...d,bookings:x.bookings||[]}));}catch(e){setError(e.message);}finally{setBusy(false);}}}>Refresh bookings</button></div>
+      </section>:tab==="collections"?<Collections/>:tab!=="bookings"?<Operations key={tab} mode={tab} venues={data.venues} workspace={data.workspace} onBooked={async()=>{const r=await api(B);setData(d=>({...d,bookings:r.bookings||[]}));}}/>:<section className="mt-5"><div className="flex flex-wrap items-center justify-between gap-3"><h2>Bookings</h2><button className="btn-alt" disabled={busy} onClick={async()=>{setBusy(true);setError("");try{const x=await api(B);setData(d=>({...d,bookings:x.bookings||[]}));}catch(e){setError(e.message);}finally{setBusy(false);}}}>Refresh bookings</button></div>
       <div className="my-4 grid gap-3 sm:grid-cols-2"><label>Search loaded bookings<input value={q} onChange={e=>setQ(e.target.value)} placeholder="Reference, customer or venue"/></label><label>Status<select value={status} onChange={e=>setStatus(e.target.value)}><option value="">All statuses</option>{["pending","confirmed","cancelled","declined","expired","completed","no_show"].map(s=><option key={s}>{s}</option>)}</select></label></div>
       {list.length===0&&<p>No matching bookings.</p>}
       <div className="grid gap-3">{list.map(b=><article className="card" key={itemId(b)}><div className="flex flex-wrap items-center justify-between gap-2"><h3>{b.customerName||"Guest"} · {b.reference}</h3><Status value={b.status}/></div><p className="mt-2">{b.venueName} · {b.spaceName} · {dateTime(b.startUtc,b.timezone)} – {dateTime(b.endUtc,b.timezone)}</p><p className="mt-1">{money(b.quotedMinor,b.currency)}</p>
