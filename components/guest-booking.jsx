@@ -31,7 +31,7 @@ export function GuestBooking({slug}) {
     const signature=JSON.stringify(payload);
     if(key.current?.signature!==signature)key.current={signature,value:requestKey()};
     try{const response=await api(base+"/bookings",{body:payload,key:key.current.value});setBooking(response.booking);setSlots(null);committed.current=true;}
-    catch(e){if(e.status===409){setSlots(null);setStart("");setConflict(payload);setAlternatives(null);key.current=null;setError("That slot is no longer available. Choose another space, time, or date and check again.");}else setError(e.message);}
+    catch(e){if(e.status===409){setSlots(null);setStart("");setConflict(payload);setAlternatives(null);key.current=null;setError(selected.s.name+" is no longer available for "+dateTime(start,selected.v.timezone)+" to "+dateTime(new Date(Date.parse(start)+Number(hours)*3600000).toISOString(),selected.v.timezone)+". Find alternatives or choose another date.");}else setError(e.message);}
     finally{setBusy(false);}
   }
   async function track(e) {
@@ -62,6 +62,7 @@ export function GuestBooking({slug}) {
     {all.length>0&&<form className="mt-6 grid gap-3 sm:grid-cols-[1fr_1fr_1fr_auto] sm:items-end" onSubmit={applyFilters}><label>Sport<select name="sport"><option value="">All sports</option>{sports.map(s=><option key={s}>{s}</option>)}</select></label><label>Space type<select name="type"><option value="">All spaces</option>{["indoor","outdoor","ground"].map(x=><option key={x}>{x}</option>)}</select></label><label>Players<input name="players" type="number" min={1} max={10000}/></label><button className="btn-alt">Apply filters</button></form>}
     {!loading&&!loadError&&!venues.length&&<p className="mt-3">{all.length?"No spaces match these filters.":"No public venues are available for this business."}</p>}
     <div className="mt-7 grid gap-4 md:grid-cols-2">{venues.map(v=><article className="card" key={v._id}><h2>{v.name}</h2><p className="mt-2">{v.address}</p>{v.parking&&<p className="mt-2">Parking: {v.parking.status}{v.parking.paid?" (paid)":""}{v.parking.notes?" · "+v.parking.notes:""}</p>}
+      {v.parking&&(v.parking.cars!=null||v.parking.bikes!=null)&&<p>Approximate capacity: {[v.parking.cars!=null?v.parking.cars+" cars":null,v.parking.bikes!=null?v.parking.bikes+" bikes":null].filter(Boolean).join(" / ")}</p>}
       {v.photos?.length>0&&<div className="mt-2 flex flex-wrap gap-3">{v.photos.map((url,i)=><a key={i} className="underline" href={url} rel="noreferrer" target="_blank">Venue photo {i+1}</a>)}</div>}
       <div className="mt-4 grid gap-3">{(v.spaces||[]).map(s=><div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--line)] pt-3" key={s._id}><div><h3>{s.name}</h3><p>{s.type} · {money(s.hourlyRateMinor,s.currency)}/hr · {s.minPlayers||1}–{s.maxPlayers} players</p></div><button className="btn-alt" disabled={busy} onClick={()=>choose(v,s)}>Select space</button></div>)}</div></article>)}</div>
     {selected&&<section className="card mt-6"><h2>{selected.s.name}</h2><p className="mt-2">Times shown in {selected.v.timezone}.</p>
@@ -75,7 +76,7 @@ export function GuestBooking({slug}) {
         <label>Phone<input name="phone" defaultValue={guest.current.phone} type="tel" autoComplete="tel" required maxLength={30}/></label>
         <label>Sport<select name="sport" defaultValue={guest.current.sport} required>{(selected.s.sports||[]).map(s=><option key={s}>{s}</option>)}</select></label>
         <label>Players<input name="players" type="number" required min={selected.s.minPlayers||1} max={selected.s.maxPlayers} defaultValue={guest.current.players>=selected.s.minPlayers&&guest.current.players<=selected.s.maxPlayers?guest.current.players:selected.s.minPlayers||1}/></label>
-        <div className="sm:col-span-2 flex flex-wrap items-center gap-3"><button className="btn" disabled={busy||!start}>Request booking</button><p>Quote: {money(selected.s.hourlyRateMinor*Number(hours),selected.s.currency)}</p></div>
+        <div className="sm:col-span-2 flex flex-wrap items-center gap-3"><button className="btn" disabled={busy||!start}>Request booking</button><p>Quote: {money(selected.s.hourlyRateMinor*Number(hours),selected.s.currency)} for {hours} {Number(hours)===1?"hour":"hours"}. {selected.v.parking?.paid?"Paid parking is not included.":""}</p></div>
       </form>}
       {booking&&<div className="success mt-4" role="status">Booking reference: <strong>{booking.reference}</strong> <Status value={booking.status}/><p className="mt-2">Save this reference to track your booking. No payment was collected here.</p></div>}
     </section>}
