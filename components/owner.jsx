@@ -18,7 +18,7 @@ async function readInitial(signal){
 }
 
 export function Owner(){
-  const [data,setData]=useState({venues:[],bookings:[]}),[error,setError]=useState(""),[initial,setInitial]=useState(true),[tab,setTab]=useState("venues"),[q,setQ]=useState(""),[status,setStatus]=useState("");
+  const [data,setData]=useState({venues:[],bookings:[]}),[error,setError]=useState(""),[initial,setInitial]=useState(true),[tab,setTab]=useState("calendar"),[q,setQ]=useState(""),[status,setStatus]=useState("");
   const [editing,setEditing]=useState(null),[adding,setAdding]=useState(false),[spaceVenue,setSpaceVenue]=useState(null),[ledger,setLedger]=useState(null),[busy,setBusy]=useState(false);
   useEffect(()=>{const c=new AbortController();readInitial(c.signal).then(({values,errors})=>{if(!c.signal.aborted){setData({workspace:values.workspace,venues:values.venues||[],bookings:values.bookings||[]});setError(errors.join(" "));setInitial(false);}});return ()=>c.abort();},[]);
   async function update(id,next){
@@ -33,10 +33,10 @@ export function Owner(){
   }
   function venueSaved(v){setData(d=>({...d,venues:replace(d.venues,v)}));setEditing(null);setAdding(false);}
   const list=data.bookings.filter(b=>(!status||b.status===status)&&(!q||[b.reference,b.venueName,b.spaceName,b.customerName].some(v=>String(v||"").toLowerCase().includes(q.toLowerCase()))));
-  return <><div className="kicker">Owner workspace</div><h1>{data.workspace?.name||"Your workspace"}</h1>
-    {data.workspace?.slug&&<a className="btn-alt mt-4" href={"/book/"+urlPart(data.workspace.slug)}>Open public booking page</a>}
+  return <><div className="workspace-heading"><div><div className="kicker">Owner workspace</div><h1>{data.workspace?.name||"Your workspace"}</h1></div>
+    {data.workspace?.slug&&<a className="btn-alt mt-4" href={"/book/"+urlPart(data.workspace.slug)}>Open public booking page</a>}</div>
     {initial?<p className="mt-5" role="status">Loading workspace…</p>:<>
-      <div className="my-5 flex flex-wrap gap-2"><button className={tab==="venues"?"btn":"btn-alt"} onClick={()=>setTab("venues")}>Venues & spaces</button><button className={tab==="bookings"?"btn":"btn-alt"} onClick={()=>setTab("bookings")}>Bookings & payments</button>{[["calendar","Calendar & closures"],["walkin","New staff booking"],["customers","Customers"],["collections","Collections"]].map(([k,label])=><button key={k} className={tab===k?"btn":"btn-alt"} onClick={()=>setTab(k)}>{label}</button>)}</div><Notice error={error}/>
+      <nav className="workspace-nav" aria-label="Owner workspace">{[["calendar","Calendar & closures"],["bookings","Bookings & payments"],["venues","Venues & spaces"],["walkin","New staff booking"],["customers","Customers"],["collections","Collections"]].map(([key,label])=><button key={key} className="workspace-tab" aria-pressed={tab===key} onClick={()=>setTab(key)}>{label}</button>)}</nav><Notice error={error}/>
       {tab==="venues"?<section className="mt-5 grid gap-4">
         <div className="flex flex-wrap items-center justify-between gap-3"><h2>Venues</h2><button className="btn" onClick={()=>{setAdding(!adding);setEditing(null);}}>New venue</button></div>
         {(adding||editing)&&<VenueEditor key={editing?itemId(editing):"new"} item={editing} done={venueSaved} close={()=>{setAdding(false);setEditing(null);}}/>}

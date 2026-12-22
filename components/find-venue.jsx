@@ -1,7 +1,16 @@
 "use client";
 import { useRouter } from "next/navigation";
+
 export function FindVenue() {
-  const router=useRouter();
-  function submit(e){e.preventDefault(); const value=new FormData(e.currentTarget).get("slug").trim().toLowerCase(); if(value)router.push("/book/"+encodeURIComponent(value));}
-  return <form className="mt-7 flex max-w-lg flex-wrap items-end gap-2" onSubmit={submit}><label className="min-w-40 flex-1">Venue business slug<input name="slug" placeholder="e.g. city-sports" pattern="[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*" maxLength={64} required/></label><button className="btn">Find slots</button></form>;
+  const router = useRouter();
+  function submit(event) {
+    event.preventDefault();
+    const code = new FormData(event.currentTarget).get("slug").trim().toLowerCase();
+    if (code) router.push("/book/" + encodeURIComponent(code));
+  }
+  return <form className="venue-finder" onSubmit={submit}>
+    <label>Venue code<input name="slug" placeholder="e.g. city-sports" pattern="[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*" maxLength={64} required /></label>
+    <button className="btn">Find slots <span aria-hidden="true">↗</span></button>
+    <p>Use the code your venue shared, or open its booking link directly.</p>
+  </form>;
 }
