@@ -18,7 +18,7 @@ async function readInitial(signal){
 }
 
 export function Owner(){
-  const [data,setData]=useState({venues:[],bookings:[]}),[error,setError]=useState(""),[initial,setInitial]=useState(true),[tab,setTab]=useState("venues"),[q,setQ]=useState(""),[status,setStatus]=useState("");
+  const [data,setData]=useState({venues:[],bookings:[]}),[error,setError]=useState(""),[initial,setInitial]=useState(true),[tab,setTab]=useState("calendar"),[q,setQ]=useState(""),[status,setStatus]=useState("");
   const [editing,setEditing]=useState(null),[adding,setAdding]=useState(false),[spaceVenue,setSpaceVenue]=useState(null),[ledger,setLedger]=useState(null),[busy,setBusy]=useState(false);
   useEffect(()=>{const c=new AbortController();readInitial(c.signal).then(({values,errors})=>{if(!c.signal.aborted){setData({workspace:values.workspace,venues:values.venues||[],bookings:values.bookings||[]});setError(errors.join(" "));setInitial(false);}});return ()=>c.abort();},[]);
   async function update(id,next){
@@ -33,10 +33,10 @@ export function Owner(){
   }
   function venueSaved(v){setData(d=>({...d,venues:replace(d.venues,v)}));setEditing(null);setAdding(false);}
   const list=data.bookings.filter(b=>(!status||b.status===status)&&(!q||[b.reference,b.venueName,b.spaceName,b.customerName].some(v=>String(v||"").toLowerCase().includes(q.toLowerCase()))));
-  return <><div className="kicker">Owner workspace</div><h1>{data.workspace?.name||"Your workspace"}</h1>
-    {data.workspace?.slug&&<a className="btn-alt mt-4" href={"/book/"+urlPart(data.workspace.slug)}>Open public booking page</a>}
+  return <><div className="workspace-heading"><div><div className="kicker">Owner workspace</div><h1>{data.workspace?.name||"Your workspace"}</h1></div>
+    {data.workspace?.slug&&<a className="btn-alt mt-4" href={"/book/"+urlPart(data.workspace.slug)}>Open public booking page</a>}</div>
     {initial?<p className="mt-5" role="status">Loading workspace…</p>:<>
-      <div className="my-5 flex flex-wrap gap-2"><button className={tab==="venues"?"btn":"btn-alt"} onClick={()=>setTab("venues")}>Venues & spaces</button><button className={tab==="bookings"?"btn":"btn-alt"} onClick={()=>setTab("bookings")}>Bookings & payments</button>{[["calendar","Calendar & closures"],["walkin","New staff booking"],["customers","Customers"],["collections","Collections"]].map(([k,label])=><button key={k} className={tab===k?"btn":"btn-alt"} onClick={()=>setTab(k)}>{label}</button>)}</div><Notice error={error}/>
+      <nav className="workspace-nav" aria-label="Owner workspace">{[["calendar","Calendar & closures"],["bookings","Bookings & payments"],["venues","Venues & spaces"],["walkin","New staff booking"],["customers","Customers"],["collections","Collections"]].map(([key,label])=><button key={key} className="workspace-tab" aria-pressed={tab===key} onClick={()=>setTab(key)}>{label}</button>)}</nav><Notice error={error}/>
       {tab==="venues"?<section className="mt-5 grid gap-4">
         <div className="flex flex-wrap items-center justify-between gap-3"><h2>Venues</h2><button className="btn" onClick={()=>{setAdding(!adding);setEditing(null);}}>New venue</button></div>
         {(adding||editing)&&<VenueEditor key={editing?itemId(editing):"new"} item={editing} done={venueSaved} close={()=>{setAdding(false);setEditing(null);}}/>}
@@ -69,12 +69,21 @@ function VenueEditor({item,done,close}){
     const parking={status:f.get("parking"),paid:f.get("paid")==="on",notes:f.get("notes").trim()};
     if(f.get("cars")!=="")parking.cars=Number(f.get("cars")); if(f.get("bikes")!=="")parking.bikes=Number(f.get("bikes"));
     const body={name:f.get("name").trim(),address:f.get("address").trim(),timezone:f.get("timezone").trim(),parking,photos:f.get("photos").split(/\r?\n/).map(s=>s.trim()).filter(Boolean)};
+    body.area=f.get("area").trim();
+    body.facilities=[...new Set(f.get("facilities").split(/\r?\n/).map(value=>value.trim()).filter(Boolean))];
+    body.directoryListed=f.get("directoryListed")==="on";
+    if(body.facilities.length>12||body.facilities.some(value=>value.length>60)){
+      setError("Add up to 12 facilities, with at most 60 characters each.");setBusy(false);return;
+    }
     if(body.photos.length>8||body.photos.some(s=>!s.startsWith("https://"))){setError("Add up to eight HTTPS photo URLs.");setBusy(false);return;}
     try{const v=await api(item?V+"/"+urlPart(itemId(item)):V,{method:item?"PUT":"POST",body});done(v.venue);}
     catch(e){setError(e.message);}finally{setBusy(false);}
   }
   return <form className="card grid gap-3 sm:grid-cols-2" onSubmit={save}><h3 className="sm:col-span-2">{item?"Edit venue":"Add venue"}</h3>
     <label>Venue name<input name="name" defaultValue={item?.name} required maxLength={100}/></label><label>Address<input name="address" defaultValue={item?.address} required maxLength={300}/></label><label>Time zone<input name="timezone" defaultValue={item?.timezone||"Asia/Karachi"} required maxLength={100}/></label>
+    <label>Area or neighbourhood<input name="area" defaultValue={item?.area} maxLength={120} placeholder="e.g. Gulshan-e-Iqbal"/></label>
+    <label className="sm:col-span-2">Public facilities (one per line)<textarea name="facilities" defaultValue={(item?.facilities||[]).join("\n")} placeholder={"Floodlights\nChanging rooms"} maxLength={740}/></label>
+    <label className="sm:col-span-2 flex items-start gap-2"><input className="mt-1 size-4 min-h-0" name="directoryListed" type="checkbox" defaultChecked={item?.directoryListed}/><span>List this venue on Explore venues <small className="block muted">Publishes its location, photos, facilities and active courts in the public directory. The direct booking link works either way.</small></span></label>
     <label>Parking<select name="parking" defaultValue={item?.parking?.status||"unavailable"}>{["available","limited","nearby","unavailable"].map(s=><option key={s}>{s}</option>)}</select></label>
     <label>Car capacity<input name="cars" type="number" min={0} max={10000} defaultValue={item?.parking?.cars}/></label><label>Bike capacity<input name="bikes" type="number" min={0} max={10000} defaultValue={item?.parking?.bikes}/></label>
     <label className="sm:col-span-2">Parking notes<textarea name="notes" maxLength={500} defaultValue={item?.parking?.notes}/></label>
