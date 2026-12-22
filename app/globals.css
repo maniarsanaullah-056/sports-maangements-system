@@ -117,3 +117,36 @@ h1,h2,h3 { overflow-wrap:anywhere; }
 @media (prefers-reduced-motion:reduce) {
   .btn,.btn-alt,.workspace-tab { transition:none; }
 }
+
+/* The customer website and staff workspace intentionally use different navigation. */
+.site-nav { display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:1rem; min-height:4.5rem; }
+.site-nav nav { display:flex; flex-wrap:wrap; justify-content:center; gap:clamp(.6rem,2vw,1.75rem); font-size:.92rem; font-weight:700; }
+.site-nav nav a:hover,.back-to-venues:hover { color:var(--accent); }
+.hero-actions { display:flex; flex-wrap:wrap; gap:.65rem; margin-top:1.55rem; }
+.discovery-lede { margin-top:.45rem; max-width:57ch; }
+.directory { margin-top:1.3rem; }
+.discovery-filter { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto; gap:.75rem; align-items:end; }
+.directory-grid { display:grid; gap:1rem; grid-template-columns:repeat(3,minmax(0,1fr)); margin-top:1rem; }
+.directory-card { display:flex; flex-direction:column; min-width:0; }
+.directory-card h3 { font-size:1.35rem; }
+.directory-address { margin:.45rem 0 .7rem; overflow-wrap:anywhere; }
+.type-chips,.facility-list { display:flex; flex-wrap:wrap; gap:.4rem; margin:.35rem 0 .65rem; padding:0; list-style:none; }
+.type-chips li,.facility-list li { padding:.24rem .5rem; border-radius:.42rem; overflow-wrap:anywhere; font-size:.81rem; line-height:1.3; }
+.type-chips li { color:var(--accent); background:var(--soft); font-weight:750; }
+.facility-list li { border:1px solid var(--line); color:var(--text); }
+.directory-card-footer,.directory-facilities { margin-top:.8rem; padding-top:.8rem; border-top:1px solid var(--line); }
+.directory-card-footer { margin-top:auto; display:flex; flex-wrap:wrap; gap:.65rem; align-items:center; justify-content:space-between; }
+.directory-card-footer p { max-width:20ch; font-size:.85rem; }
+.directory-card-footer strong,.directory-sports strong { color:var(--text); }
+.directory-facilities { margin-bottom:.9rem; }
+.directory-facilities h4 { color:var(--text); font-size:.83rem; font-weight:800; }
+.directory-facilities p,.directory-sports { font-size:.85rem; }
+.directory-state { margin-top:1rem; }
+.directory-more { margin-top:1rem; }
+.back-to-venues { display:inline-block; margin-bottom:.75rem; font-weight:750; font-size:.9rem; }
+@media(max-width:850px){.directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:610px){
+  .site-nav { grid-template-columns:1fr auto; gap:.55rem; padding-block:.65rem; }
+  .site-nav nav { grid-row:2; grid-column:1/-1; justify-content:flex-start; padding-block:.4rem; }
+  .directory-grid,.discovery-filter{grid-template-columns:minmax(0,1fr)}
+}

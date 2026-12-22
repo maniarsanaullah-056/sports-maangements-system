@@ -69,12 +69,21 @@ function VenueEditor({item,done,close}){
     const parking={status:f.get("parking"),paid:f.get("paid")==="on",notes:f.get("notes").trim()};
     if(f.get("cars")!=="")parking.cars=Number(f.get("cars")); if(f.get("bikes")!=="")parking.bikes=Number(f.get("bikes"));
     const body={name:f.get("name").trim(),address:f.get("address").trim(),timezone:f.get("timezone").trim(),parking,photos:f.get("photos").split(/\r?\n/).map(s=>s.trim()).filter(Boolean)};
+    body.area=f.get("area").trim();
+    body.facilities=[...new Set(f.get("facilities").split(/\r?\n/).map(value=>value.trim()).filter(Boolean))];
+    body.directoryListed=f.get("directoryListed")==="on";
+    if(body.facilities.length>12||body.facilities.some(value=>value.length>60)){
+      setError("Add up to 12 facilities, with at most 60 characters each.");setBusy(false);return;
+    }
     if(body.photos.length>8||body.photos.some(s=>!s.startsWith("https://"))){setError("Add up to eight HTTPS photo URLs.");setBusy(false);return;}
     try{const v=await api(item?V+"/"+urlPart(itemId(item)):V,{method:item?"PUT":"POST",body});done(v.venue);}
     catch(e){setError(e.message);}finally{setBusy(false);}
   }
   return <form className="card grid gap-3 sm:grid-cols-2" onSubmit={save}><h3 className="sm:col-span-2">{item?"Edit venue":"Add venue"}</h3>
     <label>Venue name<input name="name" defaultValue={item?.name} required maxLength={100}/></label><label>Address<input name="address" defaultValue={item?.address} required maxLength={300}/></label><label>Time zone<input name="timezone" defaultValue={item?.timezone||"Asia/Karachi"} required maxLength={100}/></label>
+    <label>Area or neighbourhood<input name="area" defaultValue={item?.area} maxLength={120} placeholder="e.g. Gulshan-e-Iqbal"/></label>
+    <label className="sm:col-span-2">Public facilities (one per line)<textarea name="facilities" defaultValue={(item?.facilities||[]).join("\n")} placeholder={"Floodlights\nChanging rooms"} maxLength={740}/></label>
+    <label className="sm:col-span-2 flex items-start gap-2"><input className="mt-1 size-4 min-h-0" name="directoryListed" type="checkbox" defaultChecked={item?.directoryListed}/><span>List this venue on Explore venues <small className="block muted">Publishes its location, photos, facilities and active courts in the public directory. The direct booking link works either way.</small></span></label>
     <label>Parking<select name="parking" defaultValue={item?.parking?.status||"unavailable"}>{["available","limited","nearby","unavailable"].map(s=><option key={s}>{s}</option>)}</select></label>
     <label>Car capacity<input name="cars" type="number" min={0} max={10000} defaultValue={item?.parking?.cars}/></label><label>Bike capacity<input name="bikes" type="number" min={0} max={10000} defaultValue={item?.parking?.bikes}/></label>
     <label className="sm:col-span-2">Parking notes<textarea name="notes" maxLength={500} defaultValue={item?.parking?.notes}/></label>

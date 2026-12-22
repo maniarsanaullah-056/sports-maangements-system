@@ -1,10 +1,11 @@
 
 "use client";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { api, dateTime, money, requestKey, todayIn, urlPart } from "../lib/api";
 import { Notice, Status } from "./common";
 
-export function GuestBooking({slug}) {
+export function GuestBooking({slug,venueId=""}) {
   const base="/public/"+urlPart(slug);
   const [catalog,setCatalog]=useState(null),[loading,setLoading]=useState(true),[loadError,setLoadError]=useState("");
   const [selected,setSelected]=useState(null),[day,setDay]=useState(""),[hours,setHours]=useState("1"),[slots,setSlots]=useState(null),[start,setStart]=useState("");
@@ -52,16 +53,18 @@ export function GuestBooking({slug}) {
     if(!s)return;
     setSelected({v,s});setDay(new Intl.DateTimeFormat("sv-SE",{timeZone:v.timezone}).format(new Date(alt.startUtc)));setSlots([alt.startUtc]);setStart(alt.startUtc);setConflict(null);setAlternatives(null);setError("");
   }
-  const all=catalog?.venues||[];
+  const all=(catalog?.venues||[]).filter(v=>!venueId||v._id===venueId);
+  const individual=venueId?all[0]:null;
   const sports=[...new Set(all.flatMap(v=>v.spaces.flatMap(s=>s.sports||[])))].sort();
   const venues=all.map(v=>({...v,spaces:v.spaces.filter(s=>(!filters.type||s.type===filters.type)&&(!filters.sport||s.sports.some(x=>x.toLowerCase()===filters.sport))&&(!filters.players||(Number(filters.players)>=s.minPlayers&&Number(filters.players)<=s.maxPlayers)))})).filter(v=>v.spaces.length);
   return <main className="wrap shell booking-shell">
-    <div className="booking-header"><div><div className="kicker">Guest booking</div><h1>{catalog?.business?.name||"Book a sports space"}</h1><p className="mt-3">Choose your court and check an available slot. No account needed.</p></div><a className="btn-alt" href="#track-booking">Track a booking <span aria-hidden="true">↗</span></a></div>
+    <Link className="back-to-venues" href="/venues">← Back to venues</Link>
+    <div className="booking-header"><div><div className="kicker">Guest booking</div><h1>{individual?.name||catalog?.business?.name||"Book a sports space"}</h1><p className="mt-3">Choose a court, check its dates and times, and book without an account.</p></div><a className="btn-alt" href="#track-booking">Track a booking <span aria-hidden="true">↗</span></a></div>
     {loading&&<div className="mt-5" role="status">Loading venues…</div>}
     <div className="mt-5"><Notice error={loadError}/></div>
     {all.length>0&&<form className="catalog-filter mt-6 grid gap-3 sm:grid-cols-[1fr_1fr_1fr_auto] sm:items-end" onSubmit={applyFilters}><label>Sport<select name="sport"><option value="">All sports</option>{sports.map(s=><option key={s}>{s}</option>)}</select></label><label>Space type<select name="type"><option value="">All spaces</option>{["indoor","outdoor","ground"].map(x=><option key={x}>{x}</option>)}</select></label><label>Players<input name="players" type="number" min={1} max={10000}/></label><button className="btn-alt">Apply filters</button></form>}
-    {!loading&&!loadError&&!venues.length&&<p className="mt-3">{all.length?"No spaces match these filters.":"No public venues are available for this business."}</p>}
-    <div className="mt-7 grid gap-4 md:grid-cols-2">{venues.map(v=><article className="card venue-card" key={v._id}><div className="venue-visual">{v.photos?.[0]&&<img src={v.photos[0]} alt="" loading="lazy" referrerPolicy="no-referrer" onError={event=>{event.currentTarget.hidden=true;}}/>}<span>VENUE</span></div><h2>{v.name}</h2><p className="mt-2">{v.address}</p>{v.parking&&<p className="mt-2">Parking: {v.parking.status}{v.parking.paid?" (paid)":""}{v.parking.notes?" · "+v.parking.notes:""}</p>}
+    {!loading&&!loadError&&!venues.length&&<p className="mt-3">{all.length?"No spaces match these filters.":venueId?"This venue is not available. Explore other venues to find a court.":"No public venues are available for this business."}</p>}
+    <div className="mt-7 grid gap-4 md:grid-cols-2">{venues.map(v=><article className="card venue-card" key={v._id}><div className="venue-visual">{v.photos?.[0]&&<img src={v.photos[0]} alt="" loading="lazy" referrerPolicy="no-referrer" onError={event=>{event.currentTarget.hidden=true;}}/>}<span>VENUE</span></div><h2>{v.name}</h2><p className="mt-2">{[v.area,v.address].filter(Boolean).join(" · ")}</p>{v.facilities?.length>0&&<ul className="facility-list" aria-label="Venue facilities">{v.facilities.map(f=><li key={f}>{f}</li>)}</ul>}{v.parking&&<p className="mt-2">Parking: {v.parking.status}{v.parking.paid?" (paid)":""}{v.parking.notes?" · "+v.parking.notes:""}</p>}
       {v.parking&&(v.parking.cars!=null||v.parking.bikes!=null)&&<p>Approximate capacity: {[v.parking.cars!=null?v.parking.cars+" cars":null,v.parking.bikes!=null?v.parking.bikes+" bikes":null].filter(Boolean).join(" / ")}</p>}
       {v.photos?.length>0&&<div className="mt-2 flex flex-wrap gap-3">{v.photos.map((url,i)=><a key={i} className="underline" href={url} rel="noreferrer" target="_blank">Venue photo {i+1}</a>)}</div>}
       <div className="mt-4 grid gap-3">{(v.spaces||[]).map(s=><div className="space-row" key={s._id}><div><h3>{s.name}</h3><p>{s.type} · {money(s.hourlyRateMinor,s.currency)}/hr · {s.minPlayers||1}–{s.maxPlayers} players</p></div><button className="btn-alt" aria-pressed={selected?.s._id===s._id} disabled={busy} onClick={()=>choose(v,s)}>Select space</button></div>)}</div></article>)}</div>

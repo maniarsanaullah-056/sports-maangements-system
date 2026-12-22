@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { Header } from "../components/common";
-import { FindVenue } from "../components/find-venue";
+import { SiteHeader, SiteFooter } from "../components/site-chrome";
+import { Discovery } from "../components/discovery";
 
 const steps = [
   ["01", "Choose your court", "Compare indoor courts, outdoor spaces, and grounds by sport, rate, and group size."],
@@ -10,15 +10,15 @@ const steps = [
 
 export default function Home() {
   return <>
-    <Header />
+    <SiteHeader />
     <main>
       <section className="hero">
         <div className="wrap hero-layout">
           <div className="hero-copy">
             <p className="kicker">Sports venue booking</p>
             <h1>Find your court.<br /><em>Make it game time.</em></h1>
-            <p className="hero-description">Indoor courts, outdoor spaces, and grounds. Find your venue, check the schedule, and book your next game.</p>
-            <FindVenue />
+            <p className="hero-description">Browse indoor courts, outdoor spaces and grounds by area. Compare facilities and rates before you choose a time.</p>
+            <div className="hero-actions"><Link className="btn" href="/venues">Explore venues</Link><a className="btn-alt" href="#browse-courts">Browse courts and grounds</a></div>
           </div>
           <div className="court-art" aria-hidden="true">
             <svg viewBox="0 0 560 390" fill="none">
@@ -41,7 +41,13 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <section className="wrap home-steps" aria-labelledby="booking-steps">
+      <section className="wrap home-steps home-discovery" id="browse-courts" aria-labelledby="browse-title">
+        <p className="kicker">Start with the venue</p>
+        <h2 id="browse-title">Courts and grounds to explore</h2>
+        <p className="discovery-lede">Check the area, court types, photos and facilities. Pick a venue to check its actual opening slots.</p>
+        <Discovery preview />
+      </section>
+      <section className="wrap home-steps" id="how-to-book" aria-labelledby="booking-steps">
         <p className="kicker">Your game, in three steps</p>
         <h2 id="booking-steps">From court to kickoff.</h2>
         <div className="steps-grid">{steps.map(([number, title, copy]) =>
@@ -49,6 +55,6 @@ export default function Home() {
         )}</div>
       </section>
     </main>
-    <footer className="site-footer"><div className="wrap"><span>Sports Management</span><Link href="/admin" prefetch={false}>Staff sign-in</Link></div></footer>
+    <SiteFooter />
   </>;
 }
