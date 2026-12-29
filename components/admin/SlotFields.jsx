@@ -1,0 +1,7 @@
+'use client';
+import {Field} from '@/components/ui/Field';
+import {datePKT,timeLabel} from '@/lib/format';
+const times=Array.from({length:61},(_,i)=>i*30);
+export function SlotFields({values,onChange,venues=[],venueLocked=false,error}){
+ return <div className="space-y-4"><Field id="slot-venue" label="Venue" required><select id="slot-venue" className="field" disabled={venueLocked} value={values.venueId} onChange={e=>onChange('venueId',e.target.value)}><option value="">Select venue</option>{venues.map(v=><option key={v.id} value={v.id}>{v.name}</option>)}</select></Field><Field id="slot-date" label="Date (PKT)" required><input id="slot-date" type="date" className="field" min={datePKT()} value={values.date} onChange={e=>onChange('date',e.target.value)}/></Field><div className="grid grid-cols-2 gap-3"><Field id="slot-start" label="Start time" required><select id="slot-start" className="field" value={values.startMin} onChange={e=>onChange('startMin',Number(e.target.value))}>{times.slice(0,-1).map(t=><option key={t} value={t}>{timeLabel(t)}</option>)}</select></Field><Field id="slot-end" label="End time" required><select id="slot-end" className="field" value={values.endMin} onChange={e=>onChange('endMin',Number(e.target.value))}>{times.slice(1).map(t=><option key={t} value={t}>{timeLabel(t)}</option>)}</select></Field></div>{error&&<p role="alert" className="rounded-lg bg-red-50 text-red-800 p-3 text-sm">{error}</p>}</div>;
+}

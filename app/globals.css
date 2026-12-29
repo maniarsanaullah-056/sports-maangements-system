@@ -17,3 +17,5 @@ button:disabled { cursor:not-allowed; }
 .field { width:100%; border:1px solid var(--line); border-radius:.75rem; background:white; color:var(--ink); min-height:44px; padding:.75rem .9rem; }
 .field:focus { border-color:#2f8a4b; outline:2px solid #2f8a4b33; }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition:none!important; animation:none!important; } }
+
+dialog::backdrop { background:#07182799; backdrop-filter:blur(4px); }
