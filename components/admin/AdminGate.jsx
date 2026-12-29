@@ -3,6 +3,7 @@ import {useCallback,useEffect,useState} from 'react';
 import {usePathname,useRouter} from 'next/navigation';
 import {CalendarDays,CalendarPlus,ClipboardList,Clock,CheckCircle2,XCircle,CalendarCheck,MapPin,Trophy,Layers,Package,Mail,Settings,Receipt,Wallet,Coins,Users,LayoutDashboard,ChartNoAxesCombined} from 'lucide-react';
 import {api} from '@/lib/api';
+import {loadAdmin} from '@/lib/api/admin';
 import {AdminShell} from './AdminShell';
 import {LoadingState,ErrorState} from '@/components/ui/States';
 import {useToast} from '@/components/ui/Toast';
@@ -11,7 +12,7 @@ export function AdminGate({children}){
  const router=useRouter(),pathname=usePathname(),toast=useToast();
  const [state,setState]=useState({admin:null,loading:true,error:null}),[attempt,setAttempt]=useState(0),[signingOut,setSigningOut]=useState(false);
  const redirect=useCallback(()=>{setState({admin:null,loading:true,error:null});router.replace('/admin/login');},[router]);
- useEffect(()=>{let active=true;api('/auth/me').then(r=>{if(active)setState({admin:r.data,loading:false,error:null})},e=>{if(!active)return;if(e.status===401)redirect();else setState({admin:null,loading:false,error:e});});return()=>{active=false};},[attempt,redirect]);
+ useEffect(()=>{let active=true;loadAdmin('/auth/me').then(r=>{if(active)setState({admin:r.data,loading:false,error:null})},e=>{if(!active)return;if(e.status===401)redirect();else setState({admin:null,loading:false,error:e});});return()=>{active=false};},[attempt,redirect]);
  useEffect(()=>{window.addEventListener('sports:session-expired',redirect);return()=>window.removeEventListener('sports:session-expired',redirect)},[redirect]);
  async function signOut(){if(signingOut)return;setSigningOut(true);try{await api('/auth/logout',{method:'POST'});toast('Signed out.');redirect();}catch(e){if(e.status===401)redirect();else toast(e.message,'error');}finally{setSigningOut(false);}}
  if(state.loading)return <main className="min-h-dvh grid place-items-center"><LoadingState label="Checking your session…"/></main>;
