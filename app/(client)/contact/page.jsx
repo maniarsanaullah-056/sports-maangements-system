@@ -1,0 +1,3 @@
+import ContactForms from '@/components/client/ContactForms';
+export const metadata={title:'Contact & feedback',description:'Send an enquiry or share a sports venue review. No account required.'};
+export default function ContactPage(){return <><section className="pitch text-white py-14"><div className="shell"><p className="text-field text-xs uppercase tracking-widest font-bold">We are here to help</p><h1 className="text-4xl md:text-5xl font-black mt-3">Get in touch.</h1><p className="text-white/70 mt-3">Questions, suggestions or feedback? We would like to hear from you.</p></div></section><section className="shell py-10"><ContactForms/></section></>}
