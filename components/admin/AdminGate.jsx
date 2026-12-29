@@ -1,0 +1,20 @@
+'use client';
+import {useCallback,useEffect,useState} from 'react';
+import {usePathname,useRouter} from 'next/navigation';
+import {CalendarDays,CalendarPlus,ClipboardList,Clock,CheckCircle2,XCircle,CalendarCheck} from 'lucide-react';
+import {api} from '@/lib/api';
+import {AdminShell} from './AdminShell';
+import {LoadingState,ErrorState} from '@/components/ui/States';
+import {useToast} from '@/components/ui/Toast';
+const items=[{href:'/admin/bookings',label:'All bookings',icon:ClipboardList},{href:'/admin/bookings/pending',label:'Pending',icon:Clock},{href:'/admin/bookings/confirmed',label:'Confirmed',icon:CalendarCheck},{href:'/admin/bookings/completed',label:'Completed',icon:CheckCircle2},{href:'/admin/bookings/cancelled',label:'Cancelled',icon:XCircle},{href:'/admin/bookings/new',label:'Manual booking',icon:CalendarPlus},{href:'/admin/calendar',label:'Calendar',icon:CalendarDays}];
+export function AdminGate({children}){
+ const router=useRouter(),pathname=usePathname(),toast=useToast();
+ const [state,setState]=useState({admin:null,loading:true,error:null}),[attempt,setAttempt]=useState(0),[signingOut,setSigningOut]=useState(false);
+ const redirect=useCallback(()=>{setState({admin:null,loading:true,error:null});router.replace('/admin/login');},[router]);
+ useEffect(()=>{let active=true;api('/auth/me').then(r=>{if(active)setState({admin:r.data,loading:false,error:null})},e=>{if(!active)return;if(e.status===401)redirect();else setState({admin:null,loading:false,error:e});});return()=>{active=false};},[attempt,redirect]);
+ useEffect(()=>{window.addEventListener('sports:session-expired',redirect);return()=>window.removeEventListener('sports:session-expired',redirect)},[redirect]);
+ async function signOut(){if(signingOut)return;setSigningOut(true);try{await api('/auth/logout',{method:'POST'});toast('Signed out.');redirect();}catch(e){if(e.status===401)redirect();else toast(e.message,'error');}finally{setSigningOut(false);}}
+ if(state.loading)return <main className="min-h-dvh grid place-items-center"><LoadingState label="Checking your session…"/></main>;
+ if(state.error)return <main className="shell py-16"><ErrorState message={state.error.message} retry={()=>{setState({admin:null,loading:true,error:null});setAttempt(n=>n+1)}}/></main>;
+ return <AdminShell items={items} pathname={pathname} onSignOut={signOut} signingOut={signingOut} admin={state.admin}>{children}</AdminShell>;
+}

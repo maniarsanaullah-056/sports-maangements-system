@@ -1,0 +1,3 @@
+import {statusLabel} from '@/lib/format';
+const colors={pending:'bg-amber-50 text-amber-800',confirmed:'bg-blue-50 text-blue-800',completed:'bg-emerald-50 text-emerald-800',cancelled:'bg-red-50 text-red-800',unpaid:'bg-red-50 text-red-800',partial:'bg-amber-50 text-amber-800',paid:'bg-emerald-50 text-emerald-800',refund_due:'bg-violet-50 text-violet-800',maintenance:'bg-slate-100 text-slate-700',holiday:'bg-violet-50 text-violet-800'};
+export function StatusBadge({status}){return <span className={`inline-flex whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-bold ${colors[status]||'bg-slate-100 text-slate-700'}`}>{statusLabel(status)}</span>}
