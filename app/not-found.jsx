@@ -1,0 +1,2 @@
+import Link from 'next/link';
+export default function NotFound(){return <main className="shell py-28 text-center"><p className="text-emerald-700 font-bold text-lg">404</p><h1 className="text-4xl font-black mt-3">Out of bounds.</h1><p className="text-muted mt-4">We could not find this page.</p><Link href="/" className="inline-flex mt-6 rounded-xl bg-navy px-5 py-3 text-white font-bold">Return home</Link></main>}

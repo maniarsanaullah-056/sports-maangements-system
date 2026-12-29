@@ -1,0 +1,1 @@
+export function Field({label,error,children,id,required=false}){return <div className="space-y-1.5"><label htmlFor={id} className="block text-sm font-semibold">{label}{required&&<span aria-hidden="true" className="text-red-600"> *</span>}</label>{children}{error&&<p id={id+'-error'} role="alert" className="text-xs text-red-700">{error}</p>}</div>}
