@@ -1,0 +1,11 @@
+import { money,statusLabel } from '@/lib/format';
+import { paymentInstructionEntries } from '@/lib/booking';
+export function Breakdown({breakdown}){
+ if(!breakdown)return null;
+ const rows=[['Venue charge',breakdown.venueCharge],['Equipment charge',breakdown.equipmentCharge],...(breakdown.discount?[['Discount',-breakdown.discount]]:[]),['Subtotal',breakdown.subtotal],[`Sales tax (${breakdown.salesTaxPercent}%)`,breakdown.tax]];
+ return <div className="space-y-3"><dl className="space-y-2 text-sm">{rows.map(([label,value])=><div key={label} className="flex justify-between gap-3"><dt className="text-muted">{label}</dt><dd className="font-semibold">{money(value)}</dd></div>)}</dl><div className="border-t border-line pt-3 flex justify-between gap-3 items-center"><span className="font-black text-lg">Total</span><strong className="text-2xl text-emerald-800">{money(breakdown.total)}</strong></div><div className="rounded-xl bg-emerald-50 p-4 flex justify-between gap-3 text-emerald-900"><span className="text-sm font-semibold">Required advance ({breakdown.advancePercent}%)</span><strong>{money(breakdown.advance)}</strong></div></div>;
+}
+export function PaymentPolicy({settings}){
+ const entries=paymentInstructionEntries(settings);const policy=settings?.cancellationPolicy;
+ return <div className="space-y-4"><div className="card p-5"><h3 className="font-black">Payment instructions</h3>{entries.length?<dl className="mt-3 space-y-3 text-sm">{entries.map(([method,text])=><div key={method}><dt className="font-bold">{statusLabel(method)}</dt><dd className="text-muted whitespace-pre-wrap break-words">{text}</dd></div>)}</dl>:<p className="mt-2 text-sm text-muted">Payment instructions have not been configured. Contact the venue before sending payment.</p>}<p className="mt-3 text-xs text-muted">Booking submission does not collect money online. Keep your booking code for payment and tracking.</p></div><div className="card p-5"><h3 className="font-black">Cancellation policy</h3>{policy?<p className="mt-2 text-sm text-muted">No fee when cancelled at least {policy.freeBeforeHours} hours before the start. Later cancellations may cost {policy.lateAdvancePercent}% of the required advance.</p>:<p className="text-muted text-sm mt-2">Cancellation policy is not available. Ask the venue before booking.</p>}</div></div>;
+}
