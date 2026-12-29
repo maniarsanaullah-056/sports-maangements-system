@@ -1,0 +1,3 @@
+import Link from 'next/link';
+export const metadata={title:'Book a venue',description:'Start your guest booking by choosing a venue and sport.'};
+export default function BookingEntry(){return <section className="shell py-20"><div className="card p-8 max-w-xl mx-auto"><p className="text-emerald-700 font-bold uppercase tracking-widest text-xs">Booking entry</p><h1 className="text-3xl font-black mt-3">Book a venue</h1><p className="text-muted mt-4">The booking form is not available in this phase. No reservation or payment has been created.</p><Link href="/venues" className="inline-flex bg-field text-navy rounded-xl px-5 py-3 font-bold mt-6">Back to venues</Link></div></section>}
