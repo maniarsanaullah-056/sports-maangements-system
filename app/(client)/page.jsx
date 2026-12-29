@@ -1,3 +1,5 @@
+import Link from 'next/link';
+import { HomeCatalog } from '@/components/client/PublicData';
 import { ArrowDownRight, CalendarDays, CircleCheck, MapPin, Timer, ShieldCheck } from 'lucide-react';
 const steps = [
   {icon:MapPin, number:'01', title:'Choose your venue', description:'Find a court or ground that suits your sport.'},
@@ -12,7 +14,7 @@ export default function Home() {
         <div><span className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/15 px-4 py-2 text-xs tracking-widest uppercase font-bold"><span className="size-2 bg-field rounded-full"/>Your game starts here</span>
           <h1 className="mt-7 text-5xl sm:text-6xl lg:text-7xl font-black tracking-[-.06em] leading-[.98]">Make time<br/>for <span className="text-field">the game.</span></h1>
           <p className="text-white/75 mt-6 max-w-lg text-lg leading-relaxed">Discover courts and grounds, pick a time that works, and manage your booking from start to finish.</p>
-          <a href="#how-it-works" className="inline-flex items-center gap-2 rounded-xl bg-field text-navy px-6 py-4 mt-8 font-bold transition hover:bg-white">How it works <ArrowDownRight size={19}/></a>
+          <Link href="/venues" className="inline-flex items-center gap-2 rounded-xl bg-field text-navy px-6 py-4 mt-8 font-bold transition hover:bg-white">Explore venues <ArrowDownRight size={19}/></Link>
         </div>
         <div className="relative min-w-0 aspect-[5/3] sm:aspect-[4/3] rounded-[2rem] border border-white/15 bg-[#153e31] overflow-hidden shadow-2xl" aria-hidden="true">
           <div className="absolute inset-5 rounded-2xl border-2 border-white/55"/>
@@ -26,6 +28,7 @@ export default function Home() {
         </div>
       </div>
     </section>
+    <HomeCatalog/>
     <section id="how-it-works" className="shell py-16 md:py-20 scroll-mt-20">
       <p className="text-emerald-700 uppercase tracking-widest text-xs font-bold">Simple booking</p><h2 className="text-3xl md:text-4xl font-black mt-2 tracking-tight">Three steps to your game.</h2>
       <div className="grid gap-4 mt-8 md:grid-cols-3">{steps.map(({icon:Icon,number,title,description})=><article className="card p-6" key={number}><div className="flex justify-between items-center"><span className="size-12 grid place-items-center rounded-xl bg-emerald-50 text-emerald-700"><Icon size={24}/></span><span className="font-black text-2xl text-slate-300">{number}</span></div><h3 className="text-xl font-bold mt-5">{title}</h3><p className="text-muted mt-2 leading-relaxed">{description}</p></article>)}</div>
