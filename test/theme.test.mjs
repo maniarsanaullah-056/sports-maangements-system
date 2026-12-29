@@ -1,0 +1,2 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {normalizeTheme,initialThemeScript,THEME_KEY} from '../lib/theme/index.js';
+test('theme preference is restricted to light and dark and initialized locally',()=>{assert.equal(normalizeTheme('dark'),'dark');assert.equal(normalizeTheme('light'),'light');assert.equal(normalizeTheme('bogus'),'light');assert.ok(initialThemeScript.includes(THEME_KEY));assert.ok(!initialThemeScript.includes('fetch('));});
