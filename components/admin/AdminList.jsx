@@ -1,0 +1,13 @@
+'use client';
+import {useState} from 'react';
+import {Search} from 'lucide-react';
+import {useAdminResource} from '@/hooks/useAdminResource';
+import {Button} from '@/components/ui/Button';
+import {EmptyState,ErrorState,LoadingState} from '@/components/ui/States';
+export function AdminList({path,filters=[],columns,renderRow,extra,initial={},children}){
+ const [draft,setDraft]=useState(initial),[query,setQuery]=useState({...initial,page:1,limit:20}),[search,setSearch]=useState('');
+ const resource=useAdminResource(path,query);
+ function apply(e){e.preventDefault();setQuery({...draft,search:search.trim(),page:1,limit:20});}
+ const total=resource.meta?.total??0;
+ return <div className="space-y-4"><form onSubmit={apply} className="card p-4 flex flex-wrap gap-3 items-end"><label className="flex-1 min-w-48 text-sm font-semibold">Search<input className="field mt-1" value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search records"/></label>{filters.map(f=><label key={f.key} className="text-sm font-semibold min-w-36">{f.label}{f.type==='date'?<input type="date" className="field mt-1" value={draft[f.key]??''} onChange={e=>setDraft(v=>({...v,[f.key]:e.target.value}))}/>:<select className="field mt-1" value={draft[f.key]??''} onChange={e=>setDraft(v=>({...v,[f.key]:e.target.value}))}><option value="">All</option>{f.options.map(o=><option key={o.value} value={o.value}>{o.label}</option>)}</select>}</label>)}<Button type="submit"><Search size={16}/>Apply</Button>{extra?.(resource)}</form>{resource.loading?<LoadingState/>:resource.error?<ErrorState message={resource.error.message} retry={resource.retry}/>:!resource.data?.length?<EmptyState/>:<div className="card overflow-x-auto"><table className="w-full text-left text-sm whitespace-nowrap"><thead className="bg-canvas text-muted"><tr>{columns.map(c=><th key={c} className="p-4 font-semibold">{c}</th>)}</tr></thead><tbody>{resource.data.map(row=><tr className="border-t border-line" key={row.id}>{renderRow(row,resource).map((cell,i)=><td key={i} className="p-4">{cell}</td>)}</tr>)}</tbody></table></div>}<div className="flex items-center gap-3 justify-end text-sm"><span>{total} records · Page {query.page}</span><Button variant="secondary" disabled={query.page<=1} onClick={()=>setQuery(q=>({...q,page:q.page-1}))}>Previous</Button><Button variant="secondary" disabled={query.page*query.limit>=total} onClick={()=>setQuery(q=>({...q,page:q.page+1}))}>Next</Button></div>{children?.(resource)}</div>;
+}
