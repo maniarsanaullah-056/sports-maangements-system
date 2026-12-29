@@ -19,3 +19,4 @@ button:disabled { cursor:not-allowed; }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition:none!important; animation:none!important; } }
 
 dialog::backdrop { background:#07182799; backdrop-filter:blur(4px); }
+@media print { body:has(#invoice-print) * { visibility:hidden !important; } body:has(#invoice-print) #invoice-print, body:has(#invoice-print) #invoice-print * { visibility:visible !important; } body:has(#invoice-print) dialog { position:absolute!important; inset:0!important; width:100%!important; max-width:none!important; height:auto!important; max-height:none!important; overflow:visible!important; margin:0!important; box-shadow:none!important; border:0!important; } body:has(#invoice-print) #invoice-print { position:absolute; left:0; top:0; width:100%; padding:20px; } }

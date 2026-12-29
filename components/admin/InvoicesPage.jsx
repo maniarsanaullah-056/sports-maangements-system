@@ -1,0 +1,22 @@
+'use client';
+import {useState} from 'react';
+import {Plus,Printer} from 'lucide-react';
+import {AdminPage} from './AdminPage';
+import {AdminList} from './AdminList';
+import {FinancePicker} from './FinancePicker';
+import {Button} from '@/components/ui/Button';
+import {Dialog} from '@/components/ui/Dialog';
+import {useToast} from '@/components/ui/Toast';
+import {api} from '@/lib/api';
+import {money,timeLabel,statusLabel} from '@/lib/format';
+import {paymentStatuses} from '@/lib/validators/finance';
+const paymentFilter={key:'paymentStatus',label:'Payment status',options:paymentStatuses.map(value=>({value,label:statusLabel(value)}))};
+function InvoiceView({row,onClose}){
+ const b=row.breakdown;
+ return <Dialog title={'Invoice '+row.invoiceNumber} onClose={onClose} drawer><div id="invoice-print" className="space-y-4 p-2"><div className="border-b border-line pb-3"><p className="text-xs font-black uppercase text-emerald-700">Sports Management</p><h2 className="text-2xl font-black">{row.invoiceNumber}</h2><p>Issued {row.issuedOn} · {row.bookingCode}</p></div><div><p className="font-bold">{row.customer?.name}</p><p>{row.customer?.phone}</p><p>{row.customer?.email}</p><p>{row.venueName} · {row.sportName}</p><p>{row.date}, {timeLabel(row.startMin)} – {timeLabel(row.endMin)}</p></div><table className="w-full text-sm"><thead><tr className="border-b"><th className="text-left py-2">Description</th><th className="text-right">Amount</th></tr></thead><tbody><tr><td className="py-2">Venue ({(row.endMin-row.startMin)/60} hr × {money(row.hourlyRate)})</td><td className="text-right">{money(b.venueCharge)}</td></tr>{row.equipment?.map((e,i)=><tr key={i}><td className="py-2">{e.name} × {e.qty} @ {money(e.rentPrice)}</td><td className="text-right">{money(e.qty*e.rentPrice)}</td></tr>)}</tbody></table><div className="border-t border-line pt-3 space-y-2">{[['Equipment charge',b.equipmentCharge],['Discount',b.discount],['Subtotal',b.subtotal],['Sales tax ('+b.salesTaxPercent+'%)',b.tax],['Total',b.total],['Advance required',b.advance],['Received',row.received],['Refunded',row.refunded],['Net paid',row.netPaid],['Balance due',row.balanceDue],['Refund due',row.refundDue]].map(([label,value])=><div className="flex justify-between gap-4" key={label}><span>{label}</span><strong>{money(value)}</strong></div>)}</div><p className="font-bold">Booking: {statusLabel(row.status)} · Payment: {statusLabel(row.paymentStatus)}</p></div><Button className="mt-4" onClick={()=>window.print()}><Printer size={16}/>Download / Print</Button></Dialog>
+}
+export function InvoicesPage(){
+ const [create,setCreate]=useState(false),[selected,setSelected]=useState(null),[view,setView]=useState(null),[busy,setBusy]=useState(false),toast=useToast();
+ async function generate(r){if(busy||!selected)return;setBusy(true);try{const {data}=await api('/admin/invoices',{method:'POST',body:{bookingId:selected.id}});toast('Invoice generated.');setCreate(false);setSelected(null);setView(data);r.refresh();}catch(e){toast(e.message,'error')}finally{setBusy(false)}}
+ return <AdminPage title="Invoices" description="Generate one invoice per booking with stored rates, sales tax and balances."><AdminList path="/admin/invoices" filters={[paymentFilter,{key:'from',label:'From',type:'date'},{key:'to',label:'To',type:'date'}]} columns={['Invoice','Customer','Date','Total','Paid','Balance','Status','Action']} extra={()=> <Button onClick={()=>{setSelected(null);setCreate(true)}}><Plus size={16}/>Generate invoice</Button>} renderRow={row=>[row.invoiceNumber,row.customer?.name,row.issuedOn,money(row.breakdown.total),money(row.netPaid),money(row.balanceDue),statusLabel(row.paymentStatus),<Button key="view" variant="secondary" onClick={()=>setView(row)}>View</Button>]}>{r=><>{create&&<Dialog title="Generate invoice" busy={busy} onClose={()=>setCreate(false)}><FinancePicker eligible onSelect={setSelected}/>{selected&&<div className="mt-4 p-3 bg-canvas rounded-xl space-y-2"><p className="font-bold">{selected.bookingCode} · {selected.customer?.name}</p><p>{selected.isFullyPaid?'Fully paid':'Outstanding: '+money(selected.balanceDue)}</p><Button loading={busy} onClick={()=>generate(r)}>Generate invoice</Button></div>}</Dialog>}{view&&<InvoiceView row={view} onClose={()=>setView(null)}/>}</>}</AdminList></AdminPage>
+}
