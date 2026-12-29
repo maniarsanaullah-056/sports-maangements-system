@@ -48,3 +48,4 @@ html[data-theme="dark"] .recharts-cartesian-grid line { stroke:var(--line); }
 html[data-theme="dark"] .recharts-default-tooltip { background:var(--surface)!important; border-color:var(--line)!important; color:var(--ink)!important; }
 html[data-theme="dark"] .recharts-tooltip-label { color:var(--ink); }
 @media print { #invoice-print { color:#102a38!important; background:white!important; } #invoice-print * { color:#102a38!important; } }
+.overview-visual { box-shadow:0 24px 80px #0005; } .overview-feature:hover { border-color:#64ab72; }
