@@ -1,12 +1,12 @@
 'use client';
 import {useCallback,useEffect,useState} from 'react';
 import {usePathname,useRouter} from 'next/navigation';
-import {CalendarDays,CalendarPlus,ClipboardList,Clock,CheckCircle2,XCircle,CalendarCheck} from 'lucide-react';
+import {CalendarDays,CalendarPlus,ClipboardList,Clock,CheckCircle2,XCircle,CalendarCheck,MapPin,Trophy,Layers,Package,Mail,Settings} from 'lucide-react';
 import {api} from '@/lib/api';
 import {AdminShell} from './AdminShell';
 import {LoadingState,ErrorState} from '@/components/ui/States';
 import {useToast} from '@/components/ui/Toast';
-const items=[{href:'/admin/bookings',label:'All bookings',icon:ClipboardList},{href:'/admin/bookings/pending',label:'Pending',icon:Clock},{href:'/admin/bookings/confirmed',label:'Confirmed',icon:CalendarCheck},{href:'/admin/bookings/completed',label:'Completed',icon:CheckCircle2},{href:'/admin/bookings/cancelled',label:'Cancelled',icon:XCircle},{href:'/admin/bookings/new',label:'Manual booking',icon:CalendarPlus},{href:'/admin/calendar',label:'Calendar',icon:CalendarDays}];
+const items=[{href:'/admin/bookings',label:'All bookings',icon:ClipboardList},{href:'/admin/bookings/pending',label:'Pending',icon:Clock},{href:'/admin/bookings/confirmed',label:'Confirmed',icon:CalendarCheck},{href:'/admin/bookings/completed',label:'Completed',icon:CheckCircle2},{href:'/admin/bookings/cancelled',label:'Cancelled',icon:XCircle},{href:'/admin/bookings/new',label:'Manual booking',icon:CalendarPlus},{href:'/admin/calendar',label:'Calendar',icon:CalendarDays},{href:'/admin/venues',label:'Venues',icon:MapPin},{href:'/admin/sports',label:'Sports',icon:Trophy},{href:'/admin/services',label:'Services',icon:Layers},{href:'/admin/equipment',label:'Equipment',icon:Package},{href:'/admin/inbox',label:'Inbox & feedback',icon:Mail},{href:'/admin/settings',label:'Settings',icon:Settings}];
 export function AdminGate({children}){
  const router=useRouter(),pathname=usePathname(),toast=useToast();
  const [state,setState]=useState({admin:null,loading:true,error:null}),[attempt,setAttempt]=useState(0),[signingOut,setSigningOut]=useState(false);
