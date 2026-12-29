@@ -1,2 +1,2 @@
-import {redirect} from 'next/navigation';
-export default function AdminIndex(){redirect('/admin/bookings')}
+import {DashboardPage} from '@/components/admin/DashboardPage';
+export default function AdminIndex(){return <DashboardPage/>}

@@ -1,13 +1,22 @@
-# Sports Management System — Frontend V2
+# Sports Management System – Frontend V2
 
-Next.js App Router, JavaScript, Tailwind CSS. This client consumes the separately running Express/MongoDB API.
+Next.js App Router, JavaScript, Tailwind CSS, React Hook Form, Zod and Recharts. The app consumes the separate Express/MongoDB API.
 
 ## Run locally
-1. `npm ci`
-2. Copy `.env.example` to `.env.local` (the default API URL is http://localhost:5100/api/v1).
-3. `npm run dev`, then open http://localhost:3000.
-4. Ensure the backend APP_ORIGIN allows http://localhost:3000.
 
-`npm run lint`, `npm test`, and `npm run build` verify the app. The browser uses credentials: include; never store authentication tokens in localStorage. Currency is integer PKR and scheduling is Asia/Karachi. API-only data, no sample catalog or simulated success.
+1. Backend: start the configured backend with `npm run dev` (default port 5100).
+2. Frontend: `npm ci`. Copy `.env.example` to `.env.local` if necessary. Default API URL: `http://localhost:5100/api/v1`.
+3. Run `npm run dev` and open http://localhost:3000.
+4. Ensure backend APP_ORIGIN permits http://localhost:3000.
 
-Phase 1 includes layout, shared design tokens, states, API error contract, formatters, validators and a foundation landing page. The next phases add public pages, booking and tracking, contact, protected admin pages, management, finance, then reporting.
+## Customer and admin
+
+- Customer site: home, about, services, venue listing/gallery, booking wizard, booking-code tracking, contact and moderated feedback.
+- Admin login: http://localhost:3000/admin/login (no public signup; credentials are provisioned on backend).
+- Admin: dashboard, bookings with final-state locks, manual booking, calendar and maintenance blocks, catalog and uploads, inbox/feedback, settings, invoices, payments/refunds, expenses, customer history and analytics/CSV reports.
+
+All pricing and balances are server-owned; tax is informational in profit reports and never deducted a second time. All dates use Asia/Karachi, amounts are whole PKR, and late-night slots display next-day times. Credentials use an HttpOnly cookie. No dummy runtime data or tokens in localStorage. Search/filter requests are triggered explicitly, not by typing, scrolling or hover.
+
+## Quality checks
+
+`npm run lint`, `npm test`, `npm run build`. The app is built from eight separately reviewable phases.
