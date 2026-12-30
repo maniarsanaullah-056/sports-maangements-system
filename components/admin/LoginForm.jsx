@@ -7,6 +7,7 @@ import {useForm} from 'react-hook-form';
 import {zodResolver} from '@hookform/resolvers/zod';
 import {Activity,LockKeyhole,Eye,EyeOff,ArrowLeft,ArrowRight,CalendarCheck,ShieldCheck,BarChart3} from 'lucide-react';
 import {api} from '@/lib/api';
+import {beginSportLoading,startSportNavigation} from '@/lib/sport-loading';
 import {credentials} from '@/lib/validators';
 import {Button} from '@/components/ui/Button';
 import {Field} from '@/components/ui/Field';
@@ -17,7 +18,7 @@ export default function LoginForm(){
  const router=useRouter(),toast=useToast(),guard=useRef(false);
  const [busy,setBusy]=useState(false),[error,setError]=useState(''),[visible,setVisible]=useState(false);
  const {register,handleSubmit,formState:{errors}}=useForm({resolver:zodResolver(credentials),defaultValues:{email:'',password:''}});
- const submit=event=>handleSubmit(async input=>{if(guard.current)return;guard.current=true;setBusy(true);setError('');try{await api('/auth/login',{method:'POST',body:input});toast('Signed in.');router.replace('/admin');}catch(e){setError(e.message);}finally{guard.current=false;setBusy(false);}})(event);
+ const submit=event=>handleSubmit(async input=>{if(guard.current)return;guard.current=true;setBusy(true);setError('');const finish=beginSportLoading('Signing in');try{await api('/auth/login',{method:'POST',body:input});toast('Signed in.');startSportNavigation('/admin');router.replace('/admin');}catch(e){setError(e.message);}finally{finish();guard.current=false;setBusy(false);}})(event);
 
  return <main className="smart-admin-login">
   <section className="sal-hero" aria-labelledby="admin-hero-heading">

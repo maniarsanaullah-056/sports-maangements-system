@@ -1,0 +1,18 @@
+/* Branding for actual request and route pending states; no artificial delay. */
+.sport-loader-overlay{position:fixed;inset:0;z-index:900;display:grid;place-items:center;background:#08130b55;backdrop-filter:blur(3px);pointer-events:none;animation:sport-loader-in .12s ease-out}
+.sport-loader-mark{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;min-width:220px;max-width:min(90vw,340px);padding:25px 28px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:17px;box-shadow:0 22px 65px #0004;text-align:center}
+.sport-loader-emblem{position:relative;display:grid;place-items:center;width:59px;height:59px;background:#c7fa38;color:#0a190d;border-radius:13px}
+.sport-loader-emblem::before{content:"";position:absolute;inset:-6px;border:2px solid #90ba3b3b;border-top-color:#9fd438;border-radius:18px;animation:sport-loader-orbit .85s linear infinite}
+.sport-loader-mark strong{font-size:19px;letter-spacing:-.04em;font-weight:950;margin-top:5px}
+.sport-loader-progress{height:3px;border-radius:999px;background:var(--line);width:112px;overflow:hidden;margin-top:2px}
+.sport-loader-progress i{display:block;background:#99ce31;width:48%;height:100%;border-radius:999px;animation:sport-loader-slide .7s ease-in-out infinite alternate}
+.sport-loader-message{font-weight:750;font-size:12px;color:var(--muted)}
+.sport-loader-mark small{font-size:11px;max-width:220px;color:var(--muted);line-height:1.4}
+.sport-loader-compact{box-shadow:none;background:transparent;border:0;padding:12px;min-width:0;gap:8px}
+.sport-loader-compact .sport-loader-emblem{width:43px;height:43px;border-radius:10px}
+.sport-loader-compact .sport-loader-emblem::before{border-radius:13px;inset:-5px}
+.sport-loader-compact strong{font-size:12px}.sport-loader-compact .sport-loader-progress{width:75px}
+@keyframes sport-loader-in{from{opacity:0}to{opacity:1}}
+@keyframes sport-loader-orbit{to{transform:rotate(360deg)}}
+@keyframes sport-loader-slide{from{transform:translateX(-20%)}to{transform:translateX(130%)}}
+@media(prefers-reduced-motion:reduce){.sport-loader-overlay,.sport-loader-emblem::before,.sport-loader-progress i{animation:none!important}}
