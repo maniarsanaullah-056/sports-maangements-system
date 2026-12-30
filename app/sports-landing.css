@@ -1,0 +1,214 @@
+/* Scoped to the system overview: client and admin screens retain their own themes. */
+.sports-landing{--sl-bg:#f5f7f1;--sl-surface:#fff;--sl-ink:#121913;--sl-muted:#535d52;--sl-line:#d5dfcf;--sl-lime:#c7fa38;--sl-green:#365c0b;--sl-black:#0a100d;background:var(--sl-bg);color:var(--sl-ink);min-height:100dvh}
+html[data-theme="dark"] .sports-landing{--sl-bg:#101610;--sl-surface:#171e16;--sl-ink:#f4f8ef;--sl-muted:#b7c3b2;--sl-line:#364234;--sl-green:#c7fa38}
+.sl-shell{width:min(100% - 3rem,1240px);margin-inline:auto}
+.sl-header{position:sticky;top:0;z-index:30;background:#0a100df5;border-bottom:1px solid #ffffff22;color:white;backdrop-filter:blur(16px)}
+.sl-nav{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:76px}
+.sl-brand{display:inline-flex;gap:10px;align-items:center;font-weight:950;font-size:20px;line-height:.98;letter-spacing:-.04em;color:#fff;flex-shrink:0}
+.sl-logo{display:grid;place-items:center;width:43px;height:43px;background:var(--sl-lime);color:var(--sl-black);border-radius:3px;transform:skew(-7deg)}
+.sl-logo svg{transform:skew(7deg)}
+.sl-brand-sub{display:block;font-size:9px;font-weight:800;letter-spacing:.18em;margin-top:5px;color:var(--sl-lime)}
+.sl-nav nav{display:flex;gap:clamp(12px,2vw,28px);align-items:center;font-size:13px;font-weight:750}
+.sl-nav nav a{color:#d3ddd0;transition:color .18s}
+.sl-nav nav a:hover{color:var(--sl-lime)}
+.sl-nav-actions{display:flex;align-items:center;gap:10px}
+.sports-landing .theme-toggle{border-color:#ffffff34;background:#182219;color:white;border-radius:5px}
+.sports-landing .theme-toggle:hover{border-color:var(--sl-lime);color:var(--sl-lime)}
+.sl-button{display:inline-flex;gap:9px;align-items:center;justify-content:center;min-height:46px;padding:13px 19px;border:1px solid transparent;border-radius:4px;font-size:14px;font-weight:900;transition:transform .2s,background .2s,border-color .2s,box-shadow .2s}
+.sl-button:hover{transform:translateY(-2px)}
+.sl-button-primary{background:var(--sl-lime);color:var(--sl-black)}
+.sl-button-primary:hover{background:#e1ff8c;box-shadow:0 10px 35px #c7fa3826}
+.sl-button-outline{border-color:#ffffff50;color:#fff;background:#111a1280}
+.sl-button-outline:hover{border-color:var(--sl-lime);color:var(--sl-lime);background:#182519}
+.sl-hero{position:relative;isolation:isolate;overflow:hidden;background:#0b130e;color:white}
+.sl-hero-image{position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at 75% 40%,#215b51,#0b130e 70%);background-image:linear-gradient(90deg,#080e0bf5 0%,#080e0bdc 27%,#080e0b6b 64%,#080e0b30 100%),url('/sports-landing-hero.webp');background-size:cover;background-position:center 43%}
+.sl-hero-grid{position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#060c09 0%,transparent 30%),repeating-linear-gradient(120deg,transparent 0 16%,#d2ff3b0c 16.1% 16.3%,transparent 16.4% 26%);pointer-events:none}
+.sl-hero-inner{position:relative;min-height:clamp(560px,72vh,760px);display:flex;align-items:center;padding-block:80px 100px}
+.sl-hero-copy{max-width:790px;position:relative;z-index:1}
+.sl-hero-tag{display:inline-flex;align-items:center;gap:10px;padding:8px 13px;font-size:11px;letter-spacing:.16em;font-weight:900;color:var(--sl-lime);background:#172a1bb0;border:1px solid #c7fa3855;border-radius:3px}
+.sl-hero-tag>span{width:8px;height:8px;border-radius:50%;background:var(--sl-lime);box-shadow:0 0 14px var(--sl-lime)}
+.sl-hero h1{font-family:Impact,'Arial Narrow',Arial,sans-serif;font-weight:900;font-size:clamp(50px,8.6vw,116px);line-height:.91;letter-spacing:-.025em;margin:28px 0 20px;text-shadow:0 5px 30px #0009}
+.sl-hero h1 em,.sl-cta h2 em{font-style:normal;color:var(--sl-lime)}
+.sl-hero-copy>p{max-width:545px;font-size:clamp(16px,1.6vw,20px);line-height:1.65;color:#e2e9df}
+.sl-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.sl-hero-notes{display:flex;flex-wrap:wrap;gap:14px 22px;font-size:12px;font-weight:700;color:#d5dfd3;margin-top:26px}
+.sl-hero-notes span{display:flex;align-items:center;gap:6px}.sl-hero-notes svg{color:var(--sl-lime)}
+.sl-hero-marker{position:absolute;right:0;bottom:50px;display:grid;text-align:right;font-weight:900;letter-spacing:.17em;line-height:1.5;color:#e6f0df90;font-size:10px}
+.sl-hero-bottom{background:var(--sl-lime);color:var(--sl-black)}
+.sl-scoreline{display:grid;grid-template-columns:repeat(4,1fr);min-height:66px;align-items:center}
+.sl-scoreline>div{display:flex;gap:9px;align-items:center;justify-content:center;font-weight:800;font-size:13px;padding:12px 10px;border-right:1px solid #12200025}
+.sl-scoreline>div:last-child{border:0}.sl-scoreline svg{flex-shrink:0}
+.sl-section{padding-block:clamp(56px,7vw,100px);scroll-margin-top:98px}
+.sl-section-title{margin-bottom:34px}
+.sl-kicker{font-size:11px;letter-spacing:.18em;font-weight:900;text-transform:uppercase;color:var(--sl-green);display:inline-flex;gap:7px;align-items:center}
+.sl-kicker span{background:var(--sl-lime);color:#101710;padding:6px 8px;border-radius:2px;letter-spacing:0}
+.sl-section-title h2,.sl-cta h2{font-family:Impact,'Arial Narrow',Arial,sans-serif;font-size:clamp(38px,5.2vw,70px);letter-spacing:-.015em;line-height:1.02;font-weight:900;margin-top:13px}
+.sl-section-title h2 span{color:var(--sl-green)}
+.sl-section-title p,.sl-about-detail>p{color:var(--sl-muted);line-height:1.7;max-width:720px;margin-top:15px;font-size:16px}
+.sl-about{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,5vw,72px);align-items:start}
+.sl-about-detail>p{margin-top:0;font-size:18px}.sl-about-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.sl-card,.sports-landing .card{background:var(--sl-surface);color:var(--sl-ink);border:1px solid var(--sl-line);border-radius:8px;box-shadow:0 7px 20px #11280d0a;transition:border-color .2s,transform .2s,box-shadow .2s}
+.sl-card{padding:24px;min-width:0;position:relative;overflow:hidden}
+.sl-card:hover,.sports-landing .card:hover{border-color:#8ab823;box-shadow:0 12px 28px #38640715;transform:translateY(-3px)}
+.sl-card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:19px;gap:12px}
+.sl-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:4px;background:var(--sl-lime);color:var(--sl-black);flex-shrink:0}
+.sl-card-arrow{color:var(--sl-green);opacity:.7}.sl-card>h3,.sl-card div>h3{font-size:19px;font-weight:850;line-height:1.3;margin-top:12px}
+.sl-card p{font-size:14px;line-height:1.65;color:var(--sl-muted);margin-top:8px}
+.sl-band,.sl-catalog{background:var(--sl-surface);border-block:1px solid var(--sl-line)}
+.sl-catalog .card,.sl-band .sl-card{background:var(--sl-bg)}
+.sl-group-heading{display:flex;align-items:center;gap:10px;margin:36px 0 16px;padding-bottom:13px;border-bottom:1px solid var(--sl-line)}
+.sl-group-heading>svg{color:var(--sl-green);flex-shrink:0}
+.sl-group-heading h3{font-size:clamp(19px,2.3vw,26px);font-weight:900;letter-spacing:-.025em}
+.sl-group-heading a{margin-left:auto;display:inline-flex;gap:5px;align-items:center;font-size:13px;color:var(--sl-green);font-weight:850;text-align:right}
+.sl-group-heading a:hover{text-decoration:underline}
+.sl-feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.sl-chip{font-size:12px;padding:4px 8px;border:1px solid var(--sl-line);border-radius:3px;color:var(--sl-muted)}
+.sl-parking{margin-top:28px;display:flex;align-items:flex-start;gap:16px}.sl-parking div>h3{margin-top:0}
+.sports-landing .text-muted{color:var(--sl-muted)}.sports-landing .text-emerald-700,.sports-landing .text-emerald-800{color:var(--sl-green)}
+.sl-workflow{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.sl-step-number{font-family:Impact,'Arial Narrow',Arial,sans-serif;font-size:42px;color:var(--sl-green);opacity:.65}
+.sl-end{padding-bottom:80px}
+.sl-cta{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center;background:linear-gradient(120deg,#0c160f 45%,#284218);color:white;border:1px solid #4a602a;border-radius:10px;padding:clamp(24px,5vw,60px);position:relative;overflow:hidden}
+.sl-cta .sl-kicker{color:var(--sl-lime)}.sl-cta h2{font-size:clamp(45px,6.5vw,86px)}.sl-cta p{color:#d3dfce;margin-top:15px;line-height:1.6}
+.sl-cta-links{display:grid;gap:12px}.sl-cta-links a{display:flex;align-items:center;gap:14px;padding:18px;border:1px solid #ffffff30;border-radius:5px;background:#ffffff0b;transition:background .2s,border-color .2s}
+.sl-cta-links a:hover{background:#c7fa3819;border-color:var(--sl-lime)}
+.sl-cta-links a>svg{color:var(--sl-lime);flex-shrink:0}.sl-cta-links a>svg:last-child{margin-left:auto}
+.sl-cta-links strong{display:block;font-size:17px}.sl-cta-links small{display:block;color:#d1dfcd;line-height:1.4;margin-top:4px}
+.sl-footer{background:#0a100d;color:white;padding:40px 0 20px}
+.sl-footer-main,.sl-footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.sl-footer-main p{font-size:13px;color:#bac8b7;margin:12px 0 0}
+.sl-footer-links{display:flex;gap:20px;flex-wrap:wrap;font-size:13px;color:#d1ded0}.sl-footer a:hover{color:var(--sl-lime)}
+.sl-footer-bottom{margin-top:30px;border-top:1px solid #ffffff20;padding-top:21px;color:#a9b8a7;font-size:12px}
+@media(max-width:960px){.sl-nav{flex-wrap:wrap;gap:10px;padding-block:12px}.sl-nav nav{order:3;width:100%;justify-content:space-between;overflow-x:auto;white-space:nowrap;padding-block:7px}.sl-hero-inner{min-height:560px}.sl-hero h1{font-size:clamp(55px,9.1vw,92px)}.sl-feature-grid,.sl-workflow{grid-template-columns:repeat(2,1fr)}.sl-about{grid-template-columns:1fr;gap:0}.sl-cta{grid-template-columns:1fr}.sl-scoreline{grid-template-columns:1fr 1fr}.sl-scoreline>div:nth-child(2){border:0}.sl-scoreline>div:nth-child(-n+2){border-bottom:1px solid #12200025}.sl-section{scroll-margin-top:124px}}
+@media(max-width:560px){.sl-shell{width:calc(100% - 2rem)}.sl-brand{font-size:17px}.sl-logo{width:37px;height:37px}.sl-nav-actions{gap:6px}.sl-nav-cta{font-size:12px;padding:10px}.sl-nav nav{gap:16px;font-size:12px}.sl-hero-inner{padding-block:64px 80px;min-height:525px}.sl-hero-image{background-position:66% center}.sl-hero-grid{background:linear-gradient(90deg,#080e0ba0,#080e0b25),linear-gradient(0deg,#080e0be0,transparent 55%)}.sl-hero h1{font-size:clamp(43px,11vw,64px)}.sl-hero-copy>p{font-size:15px}.sl-hero-marker{display:none}.sl-hero-tag{font-size:9px;padding:8px 10px}.sl-actions{gap:8px}.sl-actions .sl-button{font-size:12px;padding:12px}.sl-actions .sl-button-primary{width:100%}.sl-actions .sl-button-outline{flex:1}.sl-hero-notes{font-size:11px;gap:10px}.sl-scoreline>div{font-size:11px;justify-content:flex-start}.sl-card{padding:17px}.sl-card>h3,.sl-card div>h3{font-size:17px}.sl-card p{font-size:13px}.sl-about-grid,.sl-feature-grid,.sl-workflow{grid-template-columns:1fr}.sl-cta-links a{padding:14px}.sl-footer-links{gap:12px}.sl-section-title h2{font-size:clamp(36px,10vw,51px)}.sl-end{padding-bottom:56px}.sl-group-heading{gap:6px}.sl-group-heading a{font-size:12px}.sl-parking{gap:12px}}
+@media(prefers-reduced-motion:reduce){.sports-landing *{transition:none!important;animation:none!important}}
+
+/* Refined navigation and split hero. The right side is an illustrative sports photo, not a listing. */
+.sl-header{background:#0a100df5;box-shadow:0 8px 25px #0003}
+.sl-nav{min-height:86px;gap:18px}
+.sl-brand{letter-spacing:-.035em}.sl-logo{border-radius:12px;transform:none;box-shadow:0 5px 24px #c7fa3832}.sl-logo svg{transform:none}
+.sl-nav nav{background:#ffffff08;border:1px solid #ffffff15;border-radius:999px;padding:6px;gap:2px}
+.sl-nav nav a{padding:11px clamp(9px,1.15vw,17px);border-radius:999px;white-space:nowrap}
+.sl-nav nav a:hover{background:#ffffff10}
+.sports-landing .theme-toggle{border-radius:50%;width:43px;height:43px}
+.sl-button{border-radius:999px;padding:13px 19px;min-height:49px;font-size:13px;letter-spacing:0;gap:9px}
+.sl-nav-cta{min-height:46px;padding:12px 17px;white-space:nowrap}
+.sl-button-primary{background:linear-gradient(120deg,#dbff69,#b7eb2a);box-shadow:0 5px 22px #c7fa3829}
+.sl-button-outline{background:#ffffff08;border-color:#ffffff33}
+.sl-hero{background:radial-gradient(ellipse at 76% 40%,#203827 0%,transparent 58%),linear-gradient(125deg,#080e0b,#0e1912)}
+.sl-hero-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(26px,4vw,56px);min-height:clamp(560px,70vh,740px);padding-block:64px 75px}
+.sl-hero-copy{min-width:0;max-width:none}
+.sl-hero h1{font-size:clamp(45px,5.7vw,84px);line-height:.95;margin:24px 0}
+.sl-hero-copy>p{font-size:clamp(15px,1.4vw,18px)}
+.sl-actions{gap:9px;margin-top:25px}.sl-actions .sl-button{padding:13px 16px;white-space:nowrap}
+.sl-actions .sl-button svg{flex-shrink:0}
+.sl-hero-visual{position:relative;isolation:isolate;min-height:420px;aspect-ratio:1.05;overflow:hidden;border-radius:24px;border:1px solid #ffffff30;box-shadow:0 26px 75px #0007;background:#183325}
+.sl-hero-image{position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#050d09d9,transparent 48%),url('/sports-landing-hero.webp') center/cover no-repeat;transition:transform .45s}
+.sl-hero-visual:hover .sl-hero-image{transform:scale(1.035)}
+.sl-visual-badge{position:absolute;top:20px;left:20px;background:#0a100dcc;border:1px solid #ffffff40;color:#e7efde;padding:8px 12px;display:flex;align-items:center;gap:8px;border-radius:999px;font-size:10px;letter-spacing:.12em;font-weight:850}
+.sl-visual-badge>span{width:7px;height:7px;background:var(--sl-lime);border-radius:50%}
+.sl-visual-caption{position:absolute;inset:auto 18px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:19px;background:#0b160fba;backdrop-filter:blur(12px);border:1px solid #ffffff30;border-radius:15px}
+.sl-visual-caption span{display:block;color:var(--sl-lime);font-size:9px;font-weight:800;letter-spacing:.15em}
+.sl-visual-caption strong{font-size:clamp(18px,2vw,25px);display:block;margin:5px 0;line-height:1.15;letter-spacing:-.03em}
+.sl-visual-caption small{display:block;color:#dae3d7;font-size:12px;line-height:1.4}
+.sl-visual-caption a{background:var(--sl-lime);color:var(--sl-black);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;transition:transform .2s}.sl-visual-caption a:hover{transform:scale(1.08)}
+@media(max-width:1100px){.sl-nav nav{gap:0}.sl-nav nav a{padding:10px 9px}.sl-nav-cta{padding:11px 14px}.sl-hero h1{font-size:clamp(42px,5.6vw,69px)}.sl-actions .sl-button{font-size:12px;padding:11px 14px}.sl-hero-visual{min-height:390px}}
+@media(max-width:960px){.sl-nav{min-height:0;padding-block:12px;gap:10px}.sl-nav nav{border-radius:15px;padding:3px 7px;justify-content:space-around}.sl-hero-inner{grid-template-columns:1fr;gap:25px;padding-block:48px 55px;min-height:0}.sl-hero-copy{max-width:700px}.sl-hero h1{font-size:clamp(54px,9vw,92px)}.sl-hero-visual{aspect-ratio:1.55;min-height:0;max-height:520px}.sl-actions .sl-button{font-size:13px;padding:13px 17px}}
+@media(max-width:560px){.sl-nav-cta{font-size:11px;padding:9px 11px;min-height:40px;gap:4px}.sl-nav-cta svg{width:14px}.sl-brand{font-size:16px}.sl-logo{width:35px;height:35px;border-radius:9px}.sports-landing .theme-toggle{width:38px;height:38px}.sl-nav nav{justify-content:space-between;gap:3px}.sl-nav nav a{padding:9px 5px;font-size:11px}.sl-hero-inner{padding-block:42px 38px}.sl-hero h1{font-size:clamp(43px,11vw,61px)}.sl-hero-visual{aspect-ratio:1.12;border-radius:17px}.sl-actions .sl-button-primary{width:100%}.sl-actions .sl-button-outline{flex:1;min-width:0;font-size:11px;padding:12px 9px}.sl-visual-caption{inset:auto 12px 12px;padding:13px}.sl-visual-badge{top:12px;left:12px}.sl-visual-caption small{font-size:11px}}
+
+/* Flat editorial navbar with understated active/hover indicator. */
+.sl-header{background:#0c130f;box-shadow:0 1px 0 #ffffff12;border-bottom:1px solid #d1fa431c}
+.sl-nav{min-height:78px;gap:clamp(18px,3vw,48px)}
+.sl-brand{font-size:21px;gap:12px}
+.sl-logo{width:39px;height:39px;border-radius:7px;box-shadow:none;background:var(--sl-lime)}
+.sl-nav nav{background:none;border:0;border-radius:0;padding:0;gap:clamp(17px,2.4vw,35px)}
+.sl-nav nav a{position:relative;padding:17px 0;border-radius:0;font-weight:650;font-size:13px;color:#d6e0d2}
+.sl-nav nav a::after{content:"";position:absolute;bottom:8px;left:0;right:0;height:2px;background:var(--sl-lime);transform:scaleX(0);transform-origin:left;transition:transform .2s}
+.sl-nav nav a:hover,.sl-nav nav a:focus-visible{color:var(--sl-lime);background:none}
+.sl-nav nav a:hover::after,.sl-nav nav a:focus-visible::after{transform:scaleX(1)}
+.sl-nav-actions{gap:13px}.sports-landing .theme-toggle{background:transparent;width:40px;height:40px;border-radius:7px;border-color:#ffffff26}
+.sports-landing .theme-toggle:hover{background:#ffffff0b}
+.sl-nav-cta{border-radius:6px;min-height:42px;padding:11px 15px;box-shadow:none;background:var(--sl-lime);font-size:13px}
+.sl-nav-cta:hover{box-shadow:0 8px 20px #c7fa3824}
+@media(max-width:1100px){.sl-nav{gap:14px}.sl-nav nav{gap:16px}.sl-nav nav a{font-size:12px}}
+@media(max-width:960px){.sl-nav{min-height:auto;padding-block:12px;gap:4px}.sl-nav nav{width:100%;padding:0;gap:16px;justify-content:space-between;border-top:1px solid #ffffff16;margin-top:8px}.sl-nav nav a{padding:12px 0}.sl-nav nav a::after{bottom:3px}}
+@media(max-width:560px){.sl-brand{font-size:17px;gap:8px}.sl-logo{width:34px;height:34px}.sl-nav-actions{gap:7px}.sports-landing .theme-toggle{width:36px;height:36px}.sl-nav-cta{font-size:11px;min-height:36px;padding:9px 10px}.sl-nav nav{gap:12px}.sl-nav nav a{font-size:11px}}
+
+/* A centered, compact bottom dock replaces the top navigation entirely. */
+.sports-landing{padding-bottom:100px}
+.sl-header{position:fixed;top:auto;bottom:max(16px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(calc(100% - 28px),815px);z-index:40;border:1px solid #ffffff26;border-radius:14px;background:#101a13ed;box-shadow:0 12px 40px #0006;backdrop-filter:blur(18px)}
+.sl-nav{width:100%;min-height:65px;padding:9px 13px;display:flex;flex-wrap:nowrap;gap:12px;justify-content:space-between}
+.sl-header .sl-brand{gap:0}.sl-header .sl-brand>span:last-child{display:none}.sl-header .sl-logo{width:36px;height:36px;border-radius:7px}
+.sl-nav nav{display:flex;flex:1;min-width:0;width:auto;order:0;gap:4px;justify-content:center;margin:0;border:none;overflow:visible}
+.sl-nav nav a{display:flex;align-items:center;justify-content:center;gap:6px;padding:11px 9px;font-size:12px;border-radius:6px}
+.sl-nav nav a::after{bottom:4px;left:9px;right:9px}
+.sl-nav nav a:hover,.sl-nav nav a:focus-visible{background:#ffffff0c}
+.sl-nav-actions{flex-shrink:0;gap:8px}.sl-header .theme-toggle{width:37px;height:37px}.sl-nav-cta{min-height:37px;padding:9px 12px;font-size:12px}
+.sl-section{scroll-margin-top:20px}
+@media(max-width:720px){.sl-header{width:min(calc(100% - 20px),520px);bottom:max(10px,env(safe-area-inset-bottom))}.sl-nav{padding:8px;gap:5px;min-height:60px}.sl-header .sl-brand{display:none}.sl-nav nav{justify-content:space-around;gap:2px}.sl-nav nav a{flex-direction:column;gap:4px;line-height:1.1;font-size:9px;white-space:normal;text-align:center;padding:5px 3px;min-width:37px}.sl-nav nav a svg{width:18px;height:18px}.sl-nav nav a::after{bottom:1px;left:6px;right:6px}.sl-nav-actions{gap:5px}.sl-header .theme-toggle{width:34px;height:34px}.sl-nav-cta{width:34px;height:34px;min-height:34px;padding:0}.sl-nav-cta span{display:none}.sl-nav-cta svg{width:18px;height:18px}.sports-landing{padding-bottom:86px}}
+@media(max-width:360px){.sl-nav nav a{font-size:8px;min-width:30px}.sl-nav nav a svg{width:16px;height:16px}.sl-nav-actions{gap:3px}.sl-header .theme-toggle,.sl-nav-cta{width:31px;height:31px;min-height:31px}}
+
+/* Compact first fold: more breathing room below, same split layout. */
+.sl-hero-inner{width:min(calc(100% - 3rem),1150px);min-height:0;gap:clamp(25px,4vw,52px);padding-block:clamp(36px,4.5vw,62px)}
+.sl-hero h1{font-size:clamp(43px,5.25vw,72px);margin:20px 0 16px}
+.sl-hero-copy>p{font-size:16px;line-height:1.6;max-width:500px}
+.sl-actions{margin-top:22px;gap:8px}.sl-actions .sl-button{min-height:43px;padding:11px 15px;font-size:12px}
+.sl-hero-notes{margin-top:20px}
+.sl-hero-visual{min-height:0;aspect-ratio:1.38;border-radius:18px}
+.sl-hero-image{background-position:65% center}
+.sl-visual-caption{inset:auto 13px 13px;padding:13px 15px;border-radius:12px}
+.sl-visual-caption strong{font-size:20px}.sl-visual-caption a{width:38px;height:38px}
+.sl-scoreline{min-height:55px}.sl-scoreline>div{padding:9px 10px}
+.sl-header{background:#101a13c9;border-color:#ffffff30;backdrop-filter:blur(20px);width:min(calc(100% - 28px),770px)}
+.sl-nav{min-height:57px;padding:7px 11px;gap:8px}
+.sl-nav nav a{padding:10px 8px}
+@media(max-width:960px){.sl-hero-inner{width:min(calc(100% - 2rem),720px);grid-template-columns:1fr;padding-block:38px 45px;gap:22px}.sl-hero h1{font-size:clamp(50px,8.8vw,78px)}.sl-hero-visual{aspect-ratio:1.6;max-height:400px}}
+@media(max-width:720px){.sl-header{width:min(calc(100% - 20px),520px)}.sl-nav{min-height:54px;padding:6px;gap:5px}.sl-nav nav a{padding:5px 3px}.sl-nav-actions{gap:5px}}
+@media(max-width:560px){.sl-hero-inner{padding-block:30px 34px}.sl-hero h1{font-size:clamp(43px,10.9vw,61px)}.sl-hero-copy>p{font-size:15px}.sl-hero-visual{aspect-ratio:1.28;border-radius:15px}.sl-visual-badge{font-size:9px}.sl-visual-caption strong{font-size:17px}.sl-visual-caption{padding:11px}.sl-actions .sl-button-outline{padding-inline:8px;font-size:11px}.sl-scoreline>div{font-size:11px}}
+
+/* Editorial hero: keep room for the visual and make the hierarchy less heavy. */
+.sl-hero{background:radial-gradient(ellipse at 95% 10%,#25452b 0%,transparent 55%),#0b120e}
+.sl-hero-grid{background:linear-gradient(120deg,transparent 0 77%,#c7fa3809 77% 77.3%,transparent 77.3%),linear-gradient(0deg,#080d0a55,transparent 45%)}
+.sl-hero-inner{width:min(calc(100% - 3rem),1230px);grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(25px,4vw,60px);min-height:610px;padding-block:64px}
+.sl-hero h1{font-family:Arial,Helvetica,sans-serif;font-size:clamp(48px,5.45vw,79px);font-weight:950;letter-spacing:-.065em;line-height:1.02;margin:22px 0 20px;text-shadow:none}
+.sl-hero h1 em{letter-spacing:-.065em}
+.sl-hero-tag{border:none;background:none;padding:0;color:var(--sl-lime);font-size:11px;letter-spacing:.15em}
+.sl-hero-copy>p{font-size:17px;line-height:1.65;color:#c6d4c5}
+.sl-actions{margin-top:30px;gap:9px}
+.sl-actions .sl-button{min-height:48px;font-size:13px;border-radius:8px;padding:13px 16px}
+.sl-actions .sl-button-primary{background:var(--sl-lime);box-shadow:0 8px 22px #a5e62525}
+.sl-actions .sl-button-outline{background:transparent;border-color:#ffffff35}
+.sl-hero-notes{margin-top:23px}
+.sl-hero-visual{aspect-ratio:1.2;border-radius:14px;min-height:0;border:1px solid #ffffff25;box-shadow:0 20px 65px #0005}
+.sl-hero-image{background:linear-gradient(0deg,#07110dbf 0%,transparent 30%),url('/sports-landing-hero.webp') 76% center/cover no-repeat}
+.sl-visual-badge{top:17px;left:17px;border-color:#ffffff36;background:#07110d8c;border-radius:5px}
+.sl-visual-caption{background:none;border:0;backdrop-filter:none;inset:auto 15px 15px;padding:7px 9px}
+.sl-visual-caption strong{font-size:clamp(20px,2vw,28px);font-weight:800}
+.sl-visual-caption a{border-radius:7px;width:42px;height:42px}
+@media(max-width:1100px){.sl-hero-inner{min-height:530px;gap:28px;padding-block:50px}.sl-actions .sl-button{font-size:12px;padding:12px 13px}}
+@media(max-width:960px){.sl-hero-inner{width:min(calc(100% - 2rem),720px);min-height:0;grid-template-columns:1fr;gap:30px;padding-block:45px}.sl-hero h1{font-size:clamp(53px,8.5vw,76px)}.sl-hero-visual{aspect-ratio:1.5;max-height:460px}.sl-hero-copy>p{max-width:620px}}
+@media(max-width:560px){.sl-hero-inner{gap:25px;padding-block:37px}.sl-hero h1{font-size:clamp(41px,10.9vw,60px)}.sl-hero-copy>p{font-size:15px}.sl-hero-visual{aspect-ratio:1.2;border-radius:12px}.sl-actions{margin-top:23px}.sl-actions .sl-button{min-height:44px;padding:11px 12px}.sl-actions .sl-button-outline{padding:11px 8px;font-size:11px}.sl-visual-caption{inset:auto 10px 10px}.sl-visual-caption strong{font-size:20px}.sl-visual-caption a{width:36px;height:36px}}
+
+
+
+/* Brief premium entrance: glass-and-gold doors, logo, immediate landing. */
+.sl-hero-inner{min-height:660px;padding-block:95px 69px}
+@media(max-width:1100px){.sl-hero-inner{min-height:590px;padding-block:72px 55px}}
+@media(max-width:960px){.sl-hero-inner{min-height:0;padding-block:58px 48px}}
+@media(max-width:560px){.sl-hero-inner{padding-block:46px 38px}}
+.sl-intro{position:fixed;inset:0;z-index:1000;isolation:isolate;display:grid;place-items:center;background:#080c0a;overflow:hidden;pointer-events:none;animation:sl-entrance-dismiss .22s 1s both}
+.sl-intro-core{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:white;gap:13px;background:radial-gradient(ellipse at 50% 50%,#1b3120,#080e0a 65%);opacity:0;animation:sl-mark-in .28s .39s ease-out both}
+.sl-intro-logo{display:grid;place-items:center;width:70px;height:70px;border-radius:13px;background:var(--sl-lime);color:#08120a;box-shadow:0 9px 34px #c9f53827}
+.sl-intro-core strong{font-family:Arial,Helvetica,sans-serif;font-size:clamp(28px,6vw,57px);font-weight:950;letter-spacing:-.045em;line-height:1.1;text-align:center}
+.sl-door-frame{position:absolute;inset:0;perspective:1200px;display:flex;z-index:2}
+.sl-door{position:relative;width:50%;height:100%;flex-shrink:0;overflow:hidden;backface-visibility:hidden;background:linear-gradient(140deg,#212821 0%,#111914 30%,#212c23 53%,#0c130f 78%,#1b271c 100%);border:1px solid #cfad6555;box-shadow:inset 0 0 80px #0006;will-change:transform}
+.sl-door-left{transform-origin:left center;border-right:2px solid #e0ba70;animation:sl-open-left .48s .05s cubic-bezier(.35,.03,.25,1) both}
+.sl-door-right{transform-origin:right center;border-left:2px solid #e0ba70;animation:sl-open-right .48s .05s cubic-bezier(.35,.03,.25,1) both}
+.sl-door-inset{position:absolute;inset:clamp(15px,3vw,44px);border:1px solid #d9b46b60;border-radius:8px;background:linear-gradient(135deg,#d9b46b0d 0%,transparent 35%,#ffffff0a 36%,transparent 60%);box-shadow:inset 0 0 0 7px #11181444}
+.sl-door-handle{position:absolute;top:42%;height:16%;width:7px;border-radius:4px;background:linear-gradient(90deg,#8f6a35,#f6d68b 40%,#b68a49);box-shadow:2px 2px 10px #0009}
+.sl-door-left .sl-door-handle{right:clamp(22px,5vw,75px)}.sl-door-right .sl-door-handle{left:clamp(22px,5vw,75px)}
+@keyframes sl-open-left{to{transform:rotateY(-91deg);opacity:0}}
+@keyframes sl-open-right{to{transform:rotateY(91deg);opacity:0}}
+@keyframes sl-mark-in{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+@keyframes sl-entrance-dismiss{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.sl-intro{display:none!important}}
