@@ -1,0 +1,6 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {beginSportLoading,getSportLoading,startSportNavigation,finishSportNavigation,subscribeSportLoading} from '../lib/sport-loading.js';
+test('request loader reflects actual outstanding operations and finishes immediately',()=>{let updates=0;const off=subscribeSportLoading(()=>updates++);const a=beginSportLoading('Signing in'),b=beginSportLoading('Signing out');assert.equal(getSportLoading().label,'Signing out');b();assert.equal(getSportLoading().label,'Signing in');a();assert.equal(getSportLoading(),null);a();assert.equal(updates,4);off()});
+test('navigation loader ignores same path and finishes on committed route',()=>{startSportNavigation('/client','/client');assert.equal(getSportLoading(),null);startSportNavigation('/venues','/client');assert.equal(getSportLoading().kind,'navigation');finishSportNavigation('/client');assert.equal(getSportLoading().kind,'navigation');finishSportNavigation('/venues');assert.equal(getSportLoading(),null)});
+test('auth operation and route transition stay independent',()=>{const end=beginSportLoading('Signing in');startSportNavigation('/admin','/admin/login');end();assert.equal(getSportLoading().kind,'navigation');finishSportNavigation('/admin');assert.equal(getSportLoading(),null)});
