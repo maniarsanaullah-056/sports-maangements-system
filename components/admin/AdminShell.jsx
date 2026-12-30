@@ -7,7 +7,7 @@ import {Button} from '@/components/ui/Button';
 const groups=[['Overview',['/admin','/admin/reports']],['Bookings',['/admin/bookings','/admin/bookings/pending','/admin/bookings/confirmed','/admin/bookings/completed','/admin/bookings/cancelled','/admin/bookings/new','/admin/calendar']],['Management',['/admin/venues','/admin/sports','/admin/services','/admin/equipment','/admin/inbox']],['Finance',['/admin/invoices','/admin/payments','/admin/expenses','/admin/customers']],['Workspace',['/admin/settings']]];
 export function AdminShell({children,items,pathname,onSignOut,signingOut=false,admin}){
  const [open,setOpen]=useState(false);
- return <div className="min-h-dvh lg:grid lg:grid-cols-[250px_minmax(0,1fr)]">
+ return <div className="admin-premium min-h-dvh lg:grid lg:grid-cols-[250px_minmax(0,1fr)]">
   {open&&<button aria-label="Close navigation" onClick={()=>setOpen(false)} className="fixed inset-0 z-30 bg-navy/50 lg:hidden"/>}
   <aside className={`fixed inset-y-0 left-0 z-40 w-[250px] max-w-[87vw] flex flex-col bg-navy text-white shadow-xl transition-transform lg:sticky lg:top-0 lg:h-dvh ${open?'translate-x-0':'-translate-x-full lg:translate-x-0'}`}>
    <div className="flex items-center gap-3 p-5 border-b border-white/10 font-bold shrink-0"><span className="grid place-items-center size-10 bg-field text-navy rounded-xl shrink-0"><Activity/></span><div>Sports Admin<span className="block text-xs text-white/60 font-normal">Management workspace</span></div><button aria-label="Close navigation" className="ml-auto lg:hidden" onClick={()=>setOpen(false)}><X/></button></div>
